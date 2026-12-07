@@ -1,0 +1,12 @@
+t_s,phase,position_counts,motion,enabled,fault,input_mv
+0.004957,negative,-1,17,1,0,-99
+0.026011,negative,-1,1,1,0,-99
+0.047822,negative,-1,1,1,0,-98
+0.069758,negative,-1,1,1,0,-100
+0.091747,negative,-2,1,1,0,-101
+0.113822,negative,-1,1,1,0,-100
+0.135791,negative,-2,1,1,0,-98
+0.157368,negative,-1,1,1,0,-100
+0.179116,negative,-2,1,1,0,-97
+0.201262,negative,-2,1,1,0,-95
+0.22312,negative,-2,1,1,0,-94

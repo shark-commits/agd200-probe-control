@@ -1,0 +1,344 @@
+// 
+// probe_test.pup2
+// -------------------------------------
+// In-controller contact detection + constant-force hold (AGD200 standalone v5)
+// 
+// Design notes:
+//   - Single-loop program. A spawned task did not survive the entry point
+//     returning, so all logic lives in the entry block.
+//   - NEVER read Pos in this program. Pos has ok_in_motion = false, so reading
+//     it while the axis moves raises ERR 21 and terminates the program. PosRef
+//     (planner reference, ok_in_motion = true) is used instead. PosErr and
+//     VelRef are likewise safe in motion.
+//   - Never call Begin or Stop here. Those are function calls and are rejected
+//     with ERR 21 during motion. Writing AbsTrgt alone is enough: with
+//     PTPKeepMoving = 1 the planner blends to the new target immediately.
+//   - All axis parameters written below (AbsTrgt, Speed) are ok_in_motion.
+//   - Hold uses a proportional step derived from the error, not a fixed step.
+//     Fixed 2 counts is about 8.7 mV of drop, wider than the +-6 mV band, so a
+//     fixed step always overshoots the whole band and oscillates.
+//   - The hold target accumulates on the commanded position, never on a live
+//     PosRef read. One bad PosRef sample would throw the target far away and
+//     trip ConFlt 1019 (overspeed).
+//   - Protection only evaluated in approach/hold, never while idle.
+//   - Zero tracking is NOT implemented here. The PC latches the free-air zero
+//     into GenData[2] before start; the contact-phase track rate of the PC
+//     version is 0.05 mV/s, which is far below the 1 mV resolution of the drop
+//     value this program publishes, so tracking it here would have no effect.
+// 
+// GenData[] contract (int32 shared memory, readable/writable from PC):
+//   [1]  cmd        0=idle 1=start 2=stop
+//   [2]  zero mV    free-air reading, written by PC before start
+//   [3]  contact    contact position, counts, written by program
+//   [4]  target     target drop, mV, default 50
+//   [5]  band       tolerance band, mV, default 6
+//   [6]  minstep    minimum hold step, counts, default 2
+//   [7]  travel     approach travel, counts, default 6000
+//   [8]  state      0=idle 1=approach 2=hold 3=stopped
+//   [9]  drop       current drop, mV = zero - AInPort[1]
+//   [10] loops      loop counter
+//   [11] cmdpos     commanded position, counts
+//   [12] thresh     contact threshold, mV, default 10
+//   [13] protect    drop protection, mV, default 300
+//   [14] speed      approach speed, counts/s, default 1000
+//   [15] lasttgt    previous commanded target, used to skip redundant writes
+//   [16] cooldown   hold nudge cooldown, loops
+//   [17] posref     planner reference position, counts, written by program
+//   [18] poserr     following error = PosRef - Pos, counts, written by program
+//   [19] velref     reference velocity, counts/s, written by program
+//   [20] maxdepth   max deviation from contact point in hold, counts, default 200
+//   [21] confirm    consecutive over-threshold cycles during approach
+//   [22] (free)
+//   [23] gain10     gradient x 10, mV per count, default 25 (2.5 mV/count)
+//   [24] maxstep    maximum hold step, counts, default 40
+//   [25] lostcnt    consecutive cycles below lost threshold
+//   [26] lostlimit  lost-contact limit, cycles, default 60 (0.16 s at 379 Hz)
+//   [27] inbandcnt  consecutive cycles inside band
+//   [28] stable     1 = stayed inside band for stblimit cycles
+//   [29] stblimit   stable qualification limit, cycles, default 80 (0.21 s)
+//   [30] laststep   step used by the last correction, counts, debug
+//   [31] err        scratch: error beyond band, mV
+//   [32] downlimit  negative absolute lower position limit, counts, set by PC
+//   [33] stopreason 0=none 1=overload 2=lost contact 3=no contact
+//                   4=down limit 5=manual stop
+//   [34] revision   running program interface revision
+// 
+// Cooldown is proportional to the step because the hold speed is fixed at
+// 200 counts/s when contact latches: 1 count takes 5 ms, about 2 cycles.
+// 
+// Indentation must use spaces only, never Tab.
+// 
+
+main([10,30],[5,40],[800,1000])
+
+
+    AGenData[34] = 5
+
+    while (1)
+
+        AGenData[9] = AGenData[2] - AAInPort[1]
+        AGenData[10] = AGenData[10] + 1
+        AGenData[17] = APosRef
+        AGenData[18] = APosErr
+        AGenData[19] = AVelRef
+
+        if (AGenData[16] > 0)
+            AGenData[16] = AGenData[16] - 1
+        end
+
+        // Stop command from PC
+        if (AGenData[1] == 2)
+            if (AGenData[8] > 0)
+                if (AGenData[8] < 3)
+                    AGenData[11] = AGenData[17]
+                    AAbsTrgt = AGenData[11]
+                    AGenData[33] = 5
+                end
+            end
+            AGenData[8] = 0
+            AGenData[16] = 0
+            AGenData[25] = 0
+            AGenData[27] = 0
+            AGenData[28] = 0
+            AGenData[1] = 0
+        end
+
+        // Start: fill defaults, latch start position, one distant target
+        if (AGenData[1] == 1)
+            AGenData[1] = 0
+            if (AGenData[4] == 0)
+                AGenData[4] = 50
+            end
+            if (AGenData[5] == 0)
+                AGenData[5] = 6
+            end
+            if (AGenData[6] == 0)
+                AGenData[6] = 2
+            end
+            if (AGenData[7] == 0)
+                AGenData[7] = 6000
+            end
+            if (AGenData[12] == 0)
+                AGenData[12] = 10
+            end
+            if (AGenData[13] == 0)
+                AGenData[13] = 300
+            end
+            if (AGenData[14] == 0)
+                AGenData[14] = 1000
+            end
+            if (AGenData[20] == 0)
+                AGenData[20] = 200
+            end
+            if (AGenData[23] == 0)
+                AGenData[23] = 25
+            end
+            if (AGenData[24] == 0)
+                AGenData[24] = 40
+            end
+            if (AGenData[26] == 0)
+                AGenData[26] = 60
+            end
+            if (AGenData[29] == 0)
+                AGenData[29] = 80
+            end
+            AGenData[16] = 0
+            AGenData[21] = 0
+            AGenData[25] = 0
+            AGenData[27] = 0
+            AGenData[28] = 0
+            AGenData[30] = 0
+            AGenData[31] = 0
+            AGenData[33] = 0
+            AGenData[11] = AGenData[17] + AGenData[7]
+            if (AGenData[32] >= 0)
+                AGenData[33] = 4
+            end
+            if (AGenData[17] >= AGenData[32])
+                AGenData[33] = 4
+            end
+            if (AGenData[11] > AGenData[32])
+                AGenData[33] = 4
+            end
+            if (AGenData[7] <= 0)
+                AGenData[33] = 4
+            end
+            if (AGenData[9] > AGenData[13])
+                AGenData[33] = 1
+            end
+            if (AGenData[33] == 0)
+                AGenData[3] = AGenData[17]
+                ASpeed = AGenData[14]
+                AAbsTrgt = AGenData[11]
+                AGenData[8] = 1
+            end
+            if (AGenData[33] != 0)
+                AGenData[11] = AGenData[17]
+                if (AGenData[8] > 0)
+                    if (AGenData[8] < 3)
+                        AAbsTrgt = AGenData[11]
+                    end
+                end
+                AGenData[8] = 3
+            end
+        end
+
+        // Cancel the active trajectory before contact or hold can issue a target.
+        if (AGenData[8] > 0)
+            if (AGenData[8] < 3)
+                if (AGenData[9] > AGenData[13])
+                    AGenData[11] = AGenData[17]
+                    AAbsTrgt = AGenData[11]
+                    AGenData[27] = 0
+                    AGenData[28] = 0
+                    AGenData[33] = 1
+                    AGenData[8] = 3
+                end
+                // PosErr = PosRef - actual position. Guard both values.
+                if (AGenData[8] < 3)
+                    if (AGenData[17] - AGenData[18] > AGenData[32])
+                        AGenData[33] = 4
+                    end
+                    if (AGenData[17] > AGenData[32])
+                        AGenData[33] = 4
+                    end
+                    if (AGenData[33] == 4)
+                        AGenData[11] = AGenData[17]
+                        if (AGenData[11] > AGenData[32])
+                            AGenData[11] = AGenData[32]
+                        end
+                        AAbsTrgt = AGenData[11]
+                        AGenData[27] = 0
+                        AGenData[28] = 0
+                        AGenData[8] = 3
+                    end
+                end
+            end
+        end
+
+        // Approach: target already set, only watch for contact.
+        // A single noisy sample must not latch contact: the drop has to stay
+        // above the threshold for 4 consecutive cycles.
+        if (AGenData[8] == 1)
+            if (AGenData[9] > AGenData[12])
+                AGenData[21] = AGenData[21] + 1
+            end
+            if (AGenData[9] <= AGenData[12])
+                AGenData[21] = 0
+            end
+            if (AGenData[21] > 3)
+                AGenData[3] = APosRef
+                AGenData[11] = APosRef
+                AGenData[8] = 2
+                AGenData[16] = 20
+                AGenData[21] = 0
+                AGenData[25] = 0
+                AGenData[27] = 0
+                AGenData[28] = 0
+                ASpeed = 200
+                AAbsTrgt = AGenData[11]
+            end
+            // At the end of travel, let a pending contact confirmation finish.
+            if (AGenData[8] == 1)
+                if (AGenData[21] == 0)
+                    if (AGenData[17] >= AGenData[11])
+                        AGenData[33] = 3
+                        AGenData[8] = 3
+                    end
+                end
+            end
+        end
+
+        if (AGenData[8] == 2)
+            // Lost contact: drop fell below half the contact threshold
+            if (AGenData[9] < AGenData[12] / 2)
+                AGenData[25] = AGenData[25] + 1
+            end
+            if (AGenData[9] >= AGenData[12] / 2)
+                AGenData[25] = 0
+            end
+            if (AGenData[25] > AGenData[26])
+                AGenData[11] = AGenData[17]
+                AAbsTrgt = AGenData[11]
+                AGenData[27] = 0
+                AGenData[28] = 0
+                AGenData[33] = 2
+                AGenData[8] = 3
+            end
+        end
+
+        // Hold: proportional step around the commanded position.
+        if (AGenData[8] == 2)
+            // In-band dwell counter for the stable flag
+            if (AGenData[9] >= AGenData[4] - AGenData[5])
+                if (AGenData[9] <= AGenData[4] + AGenData[5])
+                    AGenData[27] = AGenData[27] + 1
+                end
+            end
+            if (AGenData[9] < AGenData[4] - AGenData[5])
+                AGenData[27] = 0
+            end
+            if (AGenData[9] > AGenData[4] + AGenData[5])
+                AGenData[27] = 0
+            end
+            if (AGenData[27] == 0)
+                AGenData[28] = 0
+            end
+            if (AGenData[27] > AGenData[29])
+                AGenData[28] = 1
+                AGenData[27] = AGenData[29]
+            end
+
+            // Proportional correction, one nudge per cooldown window
+            if (AGenData[16] == 0)
+                AGenData[15] = AGenData[11]
+                AGenData[30] = 0
+
+                if (AGenData[9] > AGenData[4] + AGenData[5])
+                    AGenData[31] = AGenData[9] - AGenData[4] - AGenData[5]
+                    AGenData[30] = AGenData[31] * 10 / AGenData[23] + 1
+                    if (AGenData[30] > AGenData[24])
+                        AGenData[30] = AGenData[24]
+                    end
+                    if (AGenData[30] < AGenData[6])
+                        AGenData[30] = AGenData[6]
+                    end
+                    AGenData[11] = AGenData[11] - AGenData[30]
+                end
+
+                if (AGenData[9] < AGenData[4] - AGenData[5])
+                    AGenData[31] = AGenData[4] - AGenData[5] - AGenData[9]
+                    AGenData[30] = AGenData[31] * 10 / AGenData[23] + 1
+                    if (AGenData[30] > AGenData[24])
+                        AGenData[30] = AGenData[24]
+                    end
+                    if (AGenData[30] < AGenData[6])
+                        AGenData[30] = AGenData[6]
+                    end
+                    AGenData[11] = AGenData[11] + AGenData[30]
+                end
+
+                // Hard limit around the contact point
+                if (AGenData[11] > AGenData[3] + AGenData[20])
+                    AGenData[11] = AGenData[3] + AGenData[20]
+                end
+                if (AGenData[11] < AGenData[3] - AGenData[20])
+                    AGenData[11] = AGenData[3] - AGenData[20]
+                end
+
+                if (AGenData[11] > AGenData[32])
+                    AGenData[11] = AGenData[32]
+                end
+
+                if (AGenData[11] != AGenData[15])
+                    AAbsTrgt = AGenData[11]
+                    AGenData[16] = AGenData[30] * 2 + 4
+                end
+            end
+        end
+
+        AWaitTime, 1
+
+    end
+
+endofmain

@@ -1,0 +1,29 @@
+{
+  // F5 默认跑「演示」：只打印配置顺序，不碰硬件、不下发任何指令。
+  // 在 .cs 文件里打断点即可单步调试；想跑断言选第二个配置。
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "演示（dry-run，不下发）",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/bin/Debug/net8.0/controller_v2.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "自测 --selftest",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/bin/Debug/net8.0/controller_v2.dll",
+      "args": ["--selftest"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<ProjectData>
+	<Name>probe_test</Name>
+	<Files>
+		<File>probe_test.pup2</File>
+		<File>probe_test.puh2</File>
+		<File>uplMotion.pup2</File>
+		<File>uplMotion.puh2</File>
+		<File>uplIO.pup2</File>
+		<File>uplIO.puh2</File>
+		<File>uplUtility.pup2</File>
+		<File>uplUtility.puh2</File>
+		<File>uphGeneralConstants.puh2</File>
+	</Files>
+	<WatchRegion>
+		<WatchWindow>
+		</WatchWindow>
+		<WatchWindow>
+		</WatchWindow>
+		<WatchWindow>
+		</WatchWindow>
+	</WatchRegion>
+	<OpenFiles>probe_test.pup2</OpenFiles>
+	<ActiveFile>probe_test.pup2</ActiveFile>
+	<TextZoom>0</TextZoom>
+	<AutocompleteEnabled>True</AutocompleteEnabled>
+	<ExtendedAutocompleteInfo>True</ExtendedAutocompleteInfo>
+	<WarnOnAllocatedGenDataUse>True</WarnOnAllocatedGenDataUse>
+	<AllowRedefinition>False</AllowRedefinition>
+	<AllowLowLevel>False</AllowLowLevel>
+	<AllowLegacyFuncs>False</AllowLegacyFuncs>
+	<NoImpCast>False</NoImpCast>
+	<AllowImpCast>True</AllowImpCast>
+	<AllowImpCastLossy>False</AllowImpCastLossy>
+</ProjectData>

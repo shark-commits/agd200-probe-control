@@ -1,0 +1,53 @@
+{
+  // 命令写 SDK 的绝对路径：不依赖系统 PATH 里有没有 dotnet SDK。
+  // Ctrl+Shift+B = 编译；命令面板「运行任务」可选 selftest / run-demo。
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "D:/dotnet-sdk-local/sdk/dotnet.exe",
+      "args": [
+        "build",
+        "${workspaceFolder}/controller_v2.csproj",
+        "-c",
+        "Debug",
+        "-v",
+        "minimal"
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "csharp",
+        "fileLocation": ["absolute"],
+        "pattern": {
+          "regexp": "^(.*\\.cs)\\((\\d+),(\\d+)\\):\\s+(error|warning)\\s+(CS\\d+):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "shared", "clear": true }
+    },
+    {
+      "label": "selftest",
+      "type": "process",
+      "command": "D:/dotnet-sdk-local/sdk/dotnet.exe",
+      "args": ["${workspaceFolder}/bin/Debug/net8.0/controller_v2.dll", "--selftest"],
+      "dependsOn": "build",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    },
+    {
+      "label": "run-demo",
+      "type": "process",
+      "command": "D:/dotnet-sdk-local/sdk/dotnet.exe",
+      "args": ["${workspaceFolder}/bin/Debug/net8.0/controller_v2.dll"],
+      "dependsOn": "build",
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "shared" }
+    }
+  ]
+}

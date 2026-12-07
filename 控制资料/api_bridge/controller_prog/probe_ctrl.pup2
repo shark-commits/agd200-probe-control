@@ -1,0 +1,125 @@
+// probe_ctrl.cup
+// -------------------------------------
+// 阶段 2：控制器内接触检测 + 恒力保持。
+//
+// 分工：
+//   控制器（本程序）—— 实时环：读模拟输入、判接触、按压降偏差微调位置。
+//   上位机（Python）—— 编排：下发参数、启动/停止、读状态、记录数据。
+//
+// 上位机通过 GenData[] 交互（int32 共享内存，用户程序与 PC 均可访问）：
+//   [1]  命令      0=待机  1=启动  2=停止
+//   [2]  零点 mV   悬空时 AInPort[1] 的读数，由上位机写入
+//   [3]  接触位置  程序写，首次判到接触时的 Pos
+//   [4]  目标压降  mV，默认 50
+//   [5]  带宽      mV，默认 6
+//   [6]  保持步距  counts，默认 2
+//   [7]  最大行程  counts，相对接触点，默认 6000
+//   [8]  状态      0=待机 1=下探 2=保持 3=保护停止 4=正常结束
+//   [9]  当前压降  mV = 零点 - AInPort[1]
+//   [10] 循环计数  每循环 +1，用于算实际周期
+//   [11] 命令位置  counts，喂给 AbsTrgt
+//   [12] 接触阈值  mV，默认 10
+//   [13] 最大压降  mV，超过即保护停止，默认 300
+//   [14] 下探速度  counts/s，默认 600
+//   [15] 下探增量  counts/循环，默认 4
+//
+// 安全：
+//   - 只走位置模式（MotionMode=1），不碰电流模式、不碰闭环力控。
+//   - 行程与压降双保护，任一触发立即 PStop 并置状态 3。
+//   - 上位机随时把 GenData[1] 置 2 即可停止。
+//   - 缩进只能用空格，不能用 Tab。
+
+task: probe_ctrl{2}
+    AChooseAxis[AProgThread] = 0
+
+    PMotionMode = 1
+    PTPKeepMoving = 1
+    PAccel = 200000
+    PDecel = 200000
+
+    while (1)
+        GenData[9] = GenData[2] - PAInPort[1]
+        GenData[10] = GenData[10] + 1
+
+        // 上位机停止命令，任何状态都立即响应
+        if (GenData[1] == 2)
+            PStop
+            GenData[8] = 0
+            GenData[1] = 0
+        end
+
+        // 启动：记录起点，进入下探
+        if (GenData[1] == 1)
+            GenData[1] = 0
+            if (GenData[4] == 0)
+                GenData[4] = 50
+            end
+            if (GenData[5] == 0)
+                GenData[5] = 6
+            end
+            if (GenData[6] == 0)
+                GenData[6] = 2
+            end
+            if (GenData[7] == 0)
+                GenData[7] = 6000
+            end
+            if (GenData[12] == 0)
+                GenData[12] = 10
+            end
+            if (GenData[13] == 0)
+                GenData[13] = 300
+            end
+            if (GenData[14] == 0)
+                GenData[14] = 600
+            end
+            if (GenData[15] == 0)
+                GenData[15] = 4
+            end
+            GenData[11] = PPos
+            GenData[3] = PPos
+            PSpeed = GenData[14]
+            GenData[8] = 1
+        end
+
+        // 下探：命令位置持续前移，规划器按 PSpeed 限速跟随
+        if (GenData[8] == 1)
+            GenData[11] = GenData[11] + GenData[15]
+            PAbsTrgt = GenData[11]
+            if (GenData[9] > GenData[12])
+                PStop
+                GenData[11] = PPos
+                GenData[3] = PPos
+                PSpeed = 200
+                GenData[8] = 2
+            end
+        end
+
+        // 保持：压降高于目标带就退、低于就进，步距固定
+        if (GenData[8] == 2)
+            if (GenData[9] > GenData[4] + GenData[5])
+                GenData[11] = GenData[11] - GenData[6]
+            end
+            if (GenData[9] < GenData[4] - GenData[5])
+                GenData[11] = GenData[11] + GenData[6]
+            end
+            PAbsTrgt = GenData[11]
+        end
+
+        // 双保护：压降超限、行程超限
+        if (GenData[9] > GenData[13])
+            PStop
+            GenData[8] = 3
+        end
+        if (GenData[11] - GenData[3] > GenData[7])
+            PStop
+            GenData[8] = 3
+        end
+
+        // 保护停止后停住不动，等上位机复位
+        if (GenData[8] == 3)
+            PStop
+        end
+
+        PWaitTime, 1
+    end
+endoftask

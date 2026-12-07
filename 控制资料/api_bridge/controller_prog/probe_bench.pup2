@@ -1,0 +1,34 @@
+// probe_bench.cup
+// -------------------------------------
+// 阶段 1：只读基准测试。不动作、不下发任何运动命令。
+//
+// 目的：测出控制器内用户程序的真实循环速率，以及能否稳定读取
+//       模拟输入与位置反馈。这是后续把力环下沉的前提数据。
+//
+// 上位机通过 GenData[] 观察（int32 共享内存）：
+//   GenData[1]  AInPort[1]  模拟输入 1，mV
+//   GenData[2]  Pos         当前位置反馈，counts
+//   GenData[3]  循环计数     每循环 +1，用于算速率
+//   GenData[4]  MotorOn     使能状态
+//   GenData[5]  ConFlt      故障码
+//   GenData[6]  MotionStat  运动状态位
+//   GenData[7]  AInPort[5]  模拟输入 1 的原始 ADC 值
+//
+// 注意：缩进只能用空格，不能用 Tab（语法解析器不接受 Tab）。
+
+task: probe_bench{2}
+    AChooseAxis[AProgThread] = 0
+
+    GenData[3] = 0
+
+    while (1)
+        GenData[1] = PAInPort[1]
+        GenData[2] = PPos
+        GenData[4] = PMotorOn
+        GenData[5] = AConFlt
+        GenData[6] = PMotionStat
+        GenData[7] = PAInPort[5]
+        GenData[3] = GenData[3] + 1
+        PWaitTime, 1
+    end
+endoftask

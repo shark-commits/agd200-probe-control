@@ -1,0 +1,105 @@
+{
+  "action": "homing",
+  "ip": "172.1.1.101",
+  "dry_run": false,
+  "connected": true,
+  "precheck": {
+    "APos": "28316",
+    "APosRef": "28316",
+    "APosErr": "0",
+    "AVel[1]": "0",
+    "AMotorCurr": "3",
+    "AMotionStat": "0",
+    "AMotorOn": "0",
+    "AConFlt": "0",
+    "AMotorReason": "-1",
+    "ARevPLim": "-112500",
+    "AFwdPLim": "60",
+    "AMaxVel": "200000"
+  },
+  "homing_before": {
+    "HomingOn": "0",
+    "HomingStat": "0",
+    "HomingStatText": "未执行",
+    "HomingStep": "0",
+    "HomingStepText": "未执行"
+  },
+  "checks": [
+    {
+      "rule": "无控制器故障",
+      "ok": true,
+      "detail": "AConFlt=0"
+    },
+    {
+      "rule": "轴静止",
+      "ok": true,
+      "detail": "AMotionStat=0"
+    },
+    {
+      "rule": "没有正在进行的回零",
+      "ok": true,
+      "detail": "AHomingOn=0"
+    },
+    {
+      "rule": "放宽后的限位能包住当前位置",
+      "ok": true,
+      "detail": "APos=28316, 放宽后=[-2000000, 2000000]"
+    }
+  ],
+  "plan": {
+    "1": "临时放宽软限位 ARevPLim=-2000000 / AFwdPLim=2000000",
+    "2": "临时放开速度闸 AMaxVel=2000000（当前 200000），避免撞端振动触发 1019",
+    "3": "AHomingOn=1 触发回零（步骤定义见 AHomingDef[]，共 9 步）",
+    "4": "轮询 AHomingStat/AHomingStep，直到 100 或负值（上限 60 s）",
+    "5": "成功后恢复限位 -112500 / 60、MaxVel=200000"
+  },
+  "result": {
+    "trigger": "OK",
+    "HomingStat": -3,
+    "HomingStatText": "电机意外下使能",
+    "HomingStep": 4,
+    "HomingStepText": "第4步（类型 15：JOG 到锁定（硬件索引））",
+    "elapsed_s": 1.73,
+    "timeline": [
+      {
+        "t": 0.36,
+        "HomingStat": 4,
+        "HomingStatText": "执行中(第4步)",
+        "HomingStep": 4,
+        "HomingStepText": "第4步（类型 15：JOG 到锁定（硬件索引））",
+        "MotorOn": 1,
+        "Pos": 1,
+        "Curr_mA": -7
+      },
+      {
+        "t": 1.73,
+        "HomingStat": -3,
+        "HomingStatText": "电机意外下使能",
+        "HomingStep": 4,
+        "HomingStepText": "第4步（类型 15：JOG 到锁定（硬件索引））",
+        "MotorOn": 0,
+        "Pos": 3,
+        "Curr_mA": -1
+      }
+    ],
+    "pos_after_homing": "3",
+    "limits_left_wide": true,
+    "warning": "回零失败，软限位保持在 ±2000000、MaxVel 保持在 2000000 未收紧；排查后重跑，或手动设回 -112500 / 60、MaxVel=200000"
+  },
+  "ok": false,
+  "executed": true,
+  "after": {
+    "APos": "3",
+    "APosRef": "3",
+    "APosErr": "0",
+    "AVel[1]": "0",
+    "AMotorCurr": "4",
+    "AMotionStat": "0",
+    "AMotorOn": "0",
+    "AConFlt": "1007",
+    "AMotorReason": "1",
+    "ARevPLim": "-2000000",
+    "AFwdPLim": "2000000",
+    "AMaxVel": "2000000"
+  }
+}

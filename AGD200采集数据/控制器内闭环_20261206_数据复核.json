@@ -1,0 +1,340 @@
+{
+  "target_mv": 50,
+  "band_mv_inclusive": [
+    44,
+    56
+  ],
+  "hold_state": 2,
+  "metrics_basis": "总体标准差。保持统计使用全部 state=2 的样本，目标带 44–56 mV 含边界。采样字段顺序读取，同一行不保证同步。",
+  "runs": [
+    {
+      "source_csv": "悬空噪声_离工件2000_20261206_214203.csv",
+      "samples": 333,
+      "samples_by_state": {
+        "0": 333
+      },
+      "hold_samples": 0,
+      "hold_mean_mv": null,
+      "hold_in_band_pct": null,
+      "max_drop_mv": -3.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 0.0,
+          "drop_mv": -13.0,
+          "posref": -18000.0
+        }
+      ],
+      "all_drop_mean_mv": -8.55,
+      "all_drop_population_std_mv": 1.7,
+      "all_drop_range_mv": [
+        -13.0,
+        -3.0
+      ],
+      "hold_population_std_mv": null,
+      "hold_in_band_samples": 0,
+      "latest_protection_sample": null
+    },
+    {
+      "source_csv": "控制器内恒力闭环_两万下探_20261206_213336.csv",
+      "samples": 440,
+      "samples_by_state": {
+        "0": 1,
+        "1": 98,
+        "2": 341
+      },
+      "hold_samples": 341,
+      "hold_mean_mv": 50.73,
+      "hold_in_band_pct": 51.9,
+      "max_drop_mv": 140.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 0.0,
+          "drop_mv": 0.0,
+          "posref": -20000.0
+        },
+        {
+          "t_s": 0.058,
+          "state": 1.0,
+          "drop_mv": 0.0,
+          "posref": -19961.0
+        },
+        {
+          "t_s": 5.847,
+          "state": 2.0,
+          "drop_mv": 67.0,
+          "posref": -14213.0
+        }
+      ],
+      "all_drop_mean_mv": 39.24,
+      "all_drop_population_std_mv": 24.37,
+      "all_drop_range_mv": [
+        -4.0,
+        140.0
+      ],
+      "hold_population_std_mv": 13.32,
+      "hold_in_band_samples": 177,
+      "latest_protection_sample": null,
+      "hold_observed_span_s": 20.011,
+      "hold_control_hz": 217.5,
+      "hold_pos_span_counts": 32.0,
+      "hold_range_mv": [
+        1.0,
+        140.0
+      ],
+      "hold_after_first_second": {
+        "samples": 324,
+        "population_std_mv": 13.55,
+        "in_band_pct": 51.5
+      }
+    },
+    {
+      "source_csv": "控制器内恒力闭环_慢速下探_20261206_213457.csv",
+      "samples": 795,
+      "samples_by_state": {
+        "1": 480,
+        "2": 315
+      },
+      "hold_samples": 315,
+      "hold_mean_mv": 49.7,
+      "hold_in_band_pct": 62.2,
+      "max_drop_mv": 81.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 1.0,
+          "drop_mv": 0.0,
+          "posref": -20000.0
+        },
+        {
+          "t_s": 28.524,
+          "state": 2.0,
+          "drop_mv": 5.0,
+          "posref": -14296.0
+        }
+      ],
+      "all_drop_mean_mv": 20.09,
+      "all_drop_population_std_mv": 24.58,
+      "all_drop_range_mv": [
+        -4.0,
+        81.0
+      ],
+      "hold_population_std_mv": 8.35,
+      "hold_in_band_samples": 196,
+      "latest_protection_sample": null,
+      "hold_observed_span_s": 20.009,
+      "hold_control_hz": 215.7,
+      "hold_pos_span_counts": 26.0,
+      "hold_range_mv": [
+        5.0,
+        81.0
+      ],
+      "hold_after_first_second": {
+        "samples": 298,
+        "population_std_mv": 7.26,
+        "in_band_pct": 63.4
+      }
+    },
+    {
+      "source_csv": "控制器内恒力闭环_最小步距1_20261206_213719.csv",
+      "samples": 797,
+      "samples_by_state": {
+        "1": 484,
+        "2": 313
+      },
+      "hold_samples": 313,
+      "hold_mean_mv": 51.32,
+      "hold_in_band_pct": 51.1,
+      "max_drop_mv": 164.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 1.0,
+          "drop_mv": -1.0,
+          "posref": -20000.0
+        },
+        {
+          "t_s": 28.639,
+          "state": 2.0,
+          "drop_mv": 20.0,
+          "posref": -14277.0
+        }
+      ],
+      "all_drop_mean_mv": 17.67,
+      "all_drop_population_std_mv": 28.82,
+      "all_drop_range_mv": [
+        -9.0,
+        164.0
+      ],
+      "hold_population_std_mv": 15.65,
+      "hold_in_band_samples": 160,
+      "latest_protection_sample": null,
+      "hold_observed_span_s": 20.055,
+      "hold_control_hz": 218.8,
+      "hold_pos_span_counts": 45.0,
+      "hold_range_mv": [
+        2.0,
+        164.0
+      ],
+      "hold_after_first_second": {
+        "samples": 296,
+        "population_std_mv": 15.54,
+        "in_band_pct": 51.7
+      }
+    },
+    {
+      "source_csv": "控制器内比例步距_参数修正后_20261206_205936.csv",
+      "samples": 964,
+      "samples_by_state": {
+        "1": 964
+      },
+      "hold_samples": 0,
+      "hold_mean_mv": null,
+      "hold_in_band_pct": null,
+      "max_drop_mv": 3.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 1.0,
+          "drop_mv": -3.0,
+          "posref": -1000.0
+        }
+      ],
+      "all_drop_mean_mv": -3.62,
+      "all_drop_population_std_mv": 1.89,
+      "all_drop_range_mv": [
+        -12.0,
+        3.0
+      ],
+      "hold_population_std_mv": null,
+      "hold_in_band_samples": 0,
+      "latest_protection_sample": null
+    },
+    {
+      "source_csv": "控制器内比例步距保持_20261206_205801.csv",
+      "samples": 489,
+      "samples_by_state": {
+        "3": 489
+      },
+      "hold_samples": 0,
+      "hold_mean_mv": null,
+      "hold_in_band_pct": null,
+      "max_drop_mv": 10.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 3.0,
+          "drop_mv": 8.0,
+          "posref": -1025.0
+        }
+      ],
+      "all_drop_mean_mv": 5.33,
+      "all_drop_population_std_mv": 2.01,
+      "all_drop_range_mv": [
+        0.0,
+        10.0
+      ],
+      "hold_population_std_mv": null,
+      "hold_in_band_samples": 0,
+      "latest_protection_sample": null
+    },
+    {
+      "source_csv": "连接优化后闭环验证_20261206_215754.csv",
+      "samples": 1685,
+      "samples_by_state": {
+        "1": 1685
+      },
+      "hold_samples": 0,
+      "hold_mean_mv": null,
+      "hold_in_band_pct": null,
+      "max_drop_mv": 9.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 1.0,
+          "drop_mv": 1.0,
+          "posref": -20000.0
+        }
+      ],
+      "all_drop_mean_mv": 1.64,
+      "all_drop_population_std_mv": 2.19,
+      "all_drop_range_mv": [
+        -5.0,
+        9.0
+      ],
+      "hold_population_std_mv": null,
+      "hold_in_band_samples": 0,
+      "latest_protection_sample": null
+    },
+    {
+      "source_csv": "连接优化后闭环验证_修复PTP_20261206_220008.csv",
+      "samples": 536,
+      "samples_by_state": {
+        "1": 427,
+        "2": 108,
+        "3": 1
+      },
+      "hold_samples": 108,
+      "hold_mean_mv": 49.31,
+      "hold_in_band_pct": 61.1,
+      "max_drop_mv": 305.0,
+      "transitions": [
+        {
+          "t_s": 0.0,
+          "state": 1.0,
+          "drop_mv": -2.0,
+          "posref": -19998.0
+        },
+        {
+          "t_s": 25.354,
+          "state": 2.0,
+          "drop_mv": 24.0,
+          "posref": -14937.0
+        },
+        {
+          "t_s": 31.74,
+          "state": 3.0,
+          "drop_mv": 305.0,
+          "posref": -14926.0
+        }
+      ],
+      "all_drop_mean_mv": 10.85,
+      "all_drop_population_std_mv": 23.66,
+      "all_drop_range_mv": [
+        -5.0,
+        305.0
+      ],
+      "hold_population_std_mv": 7.71,
+      "hold_in_band_samples": 66,
+      "latest_protection_sample": {
+        "t_s": 31.74,
+        "pos": -14908.0,
+        "posref": -14926.0,
+        "cmdpos": -14926.0,
+        "velref": -780.0,
+        "poserr": -15.0,
+        "input_mv": -270.0,
+        "zero_mv": 35.0,
+        "drop_mv": 305.0,
+        "state": 3.0,
+        "step": 2.0,
+        "stable": 0.0,
+        "loops": 2260496.0,
+        "err": 0.0
+      },
+      "hold_observed_span_s": 6.327,
+      "hold_control_hz": 214.0,
+      "hold_pos_span_counts": 21.0,
+      "hold_range_mv": [
+        24.0,
+        70.0
+      ],
+      "hold_after_first_second": {
+        "samples": 91,
+        "population_std_mv": 6.75,
+        "in_band_pct": 67.0
+      }
+    }
+  ]
+}

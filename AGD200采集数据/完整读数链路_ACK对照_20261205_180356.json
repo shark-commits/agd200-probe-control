@@ -1,0 +1,32 @@
+[
+  {
+    "mode": "ACK",
+    "returncode": 0,
+    "stdout": "{\"fastArk\": false, \"connected\": true, \"connect_seconds\": 0.807, \"values\": [-1999, 0, 1, 0, -72], \"io_value\": -73, \"disconnect\": true}",
+    "stderr": ""
+  },
+  {
+    "mode": "ACK",
+    "returncode": 0,
+    "stdout": "{\"fastArk\": false, \"connected\": true, \"connect_seconds\": 0.357, \"values\": [-1999, 0, 1, 0, -76], \"io_value\": -76, \"disconnect\": true}",
+    "stderr": ""
+  },
+  {
+    "mode": "NO_ACK",
+    "returncode": 0,
+    "stdout": "{\"fastArk\": true, \"connected\": true, \"connect_seconds\": 0.377, \"values\": [-1999, 0, 1, 0, -78], \"io_value\": -78, \"disconnect\": true}",
+    "stderr": ""
+  },
+  {
+    "mode": "ACK",
+    "returncode": 0,
+    "stdout": "{\"fastArk\": false, \"connected\": true, \"connect_seconds\": 0.391, \"values\": [-1997, 0, 1, 0, -80], \"io_value\": -80, \"disconnect\": true}",
+    "stderr": ""
+  },
+  {
+    "mode": "ACK",
+    "returncode": 0,
+    "stdout": "{\"fastArk\": false, \"connected\": true, \"connect_seconds\": 0.357, \"values\": [-1999, 0, 1, 0, -82], \"io_value\": -81, \"disconnect\": true}",
+    "stderr": ""
+  }
+]

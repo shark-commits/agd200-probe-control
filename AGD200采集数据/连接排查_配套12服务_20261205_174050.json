@@ -1,0 +1,59 @@
+{
+  "server": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\控制资料\\controller\\bin\\Debug\\net10.0-windows\\AACommServer.exe",
+  "rounds": [
+    {
+      "round": 1,
+      "connected": true,
+      "connect_seconds": 0.382,
+      "pos": {
+        "key": "APos",
+        "ok": true,
+        "raw": "28315",
+        "value": 28315
+      },
+      "fault": {
+        "key": "AConFlt",
+        "ok": true,
+        "raw": "0",
+        "value": 0
+      },
+      "disconnect": true
+    },
+    {
+      "round": 2,
+      "connected": true,
+      "connect_seconds": 0.199,
+      "pos": {
+        "key": "APos",
+        "ok": true,
+        "raw": "28315",
+        "value": 28315
+      },
+      "fault": {
+        "key": "AConFlt",
+        "ok": true,
+        "raw": "0",
+        "value": 0
+      },
+      "disconnect": true
+    },
+    {
+      "round": 3,
+      "connected": true,
+      "connect_seconds": 0.219,
+      "pos": {
+        "key": "APos",
+        "ok": true,
+        "raw": "28315",
+        "value": 28315
+      },
+      "fault": {
+        "key": "AConFlt",
+        "ok": true,
+        "raw": "0",
+        "value": 0
+      },
+      "disconnect": true
+    }
+  ]
+}

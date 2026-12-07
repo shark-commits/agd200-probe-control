@@ -1,0 +1,82 @@
+{
+  // controller_v2 参数配置 · v0.1 骨架
+  // 规则：null = 待标定 / 待现场确认，禁止先填一个"看起来合理"的数。
+  // 已填的常数只有两类：手册默认值、项目书指标；都不是本项目实测值。
+  // 标定完成后把数值填回这里，并在 CalibrationDate 写日期与加载点数。
+
+  "AnalogInput": {
+    "Channel": 1,
+    "Mode": "Force Feedback",
+    "Axis": "A",
+    // 下面 5 项必须现场确认。Gain 的单位手册没给（force-units/V 还是 /mV 要问代理）。
+    "Gain_ForceUnitsPerV": null,
+    "Offset_V": null,
+    "DeadBand_V": null,
+    "Filter_Hz": null,
+    // 应变仪档位：建议 ±25 με（实测最大偏差 8.1 με，留 3 倍余量），确定后填 25 或 50。
+    "StrainRange_ue": null
+  },
+
+  "Calibration": {
+    // 四个待标定量 + 换算系数。未标定前任何力值都是估算，程序拒绝下发。
+    "CountsToMicron": null,
+    "EquivalentMass_kg": null,
+    "ForceUnitsPerNewton": null,
+    "StrainPerNewton": null,
+    "CalibrationDate": null,
+    "LoadPoints": null
+  },
+
+  "ForceLoop": {
+    // 5 mN 是本项目自选的工作点，不是项目书指标。依据：PPT 第 4 页硬指标为
+    // 「接触力 ≤10 mN」，取其一半留余量。确认目标后改为实际值。
+    "TargetForce_mN": 5.0,
+    "TargetForce_ForceUnits": null,
+
+    // 恒力扫描选 1（调度力命令）；0 = 目标力也走模拟输入，2 = 插值调度。
+    "ForceCmdSrc": 1,
+    "CmdValues_ForceUnits": null,
+    "ScheduledSlope": null,
+    "HoldTime_ms": null,
+
+    // 以下三个是手册默认值，先保留；整定后改。
+    "ForceCmdSlope": 100,
+    "MaxForceErr": 2000,
+    "ForceRefFilt": 10000,
+
+    // PID 与前馈用 PCSuite 自动整定后填，不手调。
+    "ForceGain": null,
+    "ForceKi": null,
+    "ForceKd": null,
+    "ForceFFW": null,
+    "ForceVelFFW": null,
+
+    // 自动切力控阈值：填 0 = 禁用该触发，要自动切换必须给非零。
+    "ForceAInTh": null,
+    "ForcePosErrTh": null
+  },
+
+  "Motion": {
+    // 新机构必须重标软限位，不能沿用旧代码数值。
+    // 坐标方向（调试时修正）：上限位 = 缩回侧、数值较大（旧坐标约 -10000）；
+    // 下限位 = 下压/接触侧、数值较小（旧坐标约 -100000）。上限必须 > 下限。
+    "ApproachTarget_Counts": null,
+    "ApproachSpeed": null,
+    "SlowApproachSpeed": null,
+    "SlowApproachThreshold_Counts": null,
+    "RetractTarget_Counts": null,
+    "RetractSpeed": null,
+    "SoftLimitTop_Counts": null,
+    "SoftLimitBottom_Counts": null
+  },
+
+  "Safety": {
+    // 应变仪 ±10 V 满量程；电压顶格视为饱和故障。
+    "VoltageFullScale_V": 10.0,
+    "ForceLimit_N": null,
+    "MaxChangeRate_N_per_s": null,
+    "WatchdogTimeout_ms": null,
+    // 连续这么多拍读数完全不变 → 判为断线/死数据。
+    "StaleSampleThreshold": 20
+  }
+}

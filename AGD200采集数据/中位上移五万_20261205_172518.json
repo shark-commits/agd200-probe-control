@@ -1,0 +1,19 @@
+{
+  "before": {
+    "APos": -3140,
+    "AMotorOn": 1,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "APosErr": 0,
+    "AMotorCurr": -98
+  },
+  "success": true,
+  "after": {
+    "APos": -49999,
+    "AMotorOn": 1,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "APosErr": -4,
+    "AMotorCurr": -83
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "APos": -2,
+  "APosRef": -2,
+  "APosErr": 0,
+  "AMotionStat": 0,
+  "AMotorOn": 0,
+  "AConFlt": 1019,
+  "AMaxVel": 200000,
+  "ASpeed": 1000,
+  "AAccel": 100000,
+  "ADecel": 100000,
+  "AMotorCurr": 8,
+  "AVel[1]": 0,
+  "AVelRef": 0,
+  "errors": {
+    "AErrLog[1]": 16778235,
+    "AErrLog[2]": 56,
+    "AErrLog[3]": 0,
+    "AErrLog[4]": 0,
+    "AErrLog[5]": 0,
+    "AErrLog[6]": 0,
+    "AErrLog[7]": 0,
+    "AErrLog[8]": 0
+  },
+  "samples": [
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": -16384,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    },
+    {
+      "pos": -2,
+      "vel": 0,
+      "vel_ref": 0
+    }
+  ]
+}

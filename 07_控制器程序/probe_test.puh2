@@ -1,0 +1,13 @@
+// 
+// probe_test.puh2
+// -------------------------------------
+// 
+// Main header file. Includes definitions for the program.
+// 
+// Created at: 12/05/2026 22:06:47
+// 
+// Place here your constant and variables definitions.
+// 
+#define MY_EXAMPLE1 10000
+// 
+#definevar	MyExampleVar1

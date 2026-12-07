@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接触扫描实时监视</title>
+<style>
+:root{--bg:#0d0d0c;--panel:#181816;--line:#302e28;--text:#f0ede4;--muted:#948e81;--accent:#ffb020;--ok:#43c17a;--danger:#ff4d3d;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px "Microsoft YaHei",sans-serif;padding:22px 26px}
+h1{font-size:16px;font-weight:600;margin:0 0 4px;color:var(--accent)}
+.sub{color:var(--muted);font-size:12px;margin-bottom:18px}
+.cards{display:flex;gap:12px;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;min-width:165px;flex:1}
+.card .label{color:var(--muted);font-size:12px;margin-bottom:7px}
+.card .val{font:700 30px var(--mono);font-variant-numeric:tabular-nums;line-height:1.1}
+.card .unit{font-size:12px;color:var(--muted);font-weight:400}
+#phase{font-size:21px;color:var(--accent)}
+#drop.hot{color:var(--danger)}
+.status{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font:13px var(--mono);margin:16px 0}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:#555}
+.dot.on{background:var(--ok)}.dot.err{background:var(--danger)}
+.status b{color:var(--text);font-weight:600}
+canvas{width:100%;height:210px;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:block}
+.legend{color:var(--muted);font-size:11px;margin-top:7px}
+</style>
+</head>
+<body>
+<h1>接触扫描实时监视</h1>
+<div class="sub">每 100 ms 刷新 · 数据同时写入 CSV · 与控制面板互斥，不要同时连控制器</div>
+<div class="cards">
+  <div class="card"><div class="label">阶段</div><div class="val" id="phase">—</div></div>
+  <div class="card"><div class="label">位置</div><div class="val"><span id="pos">—</span><span class="unit"> counts</span></div></div>
+  <div class="card"><div class="label">AIn1 电压</div><div class="val"><span id="volt">—</span><span class="unit"> mV</span></div></div>
+  <div class="card"><div class="label">压降</div><div class="val"><span id="drop">—</span><span class="unit"> mV</span></div></div>
+</div>
+<div class="status">
+  <span><i class="dot" id="d-en"></i>伺服 <b id="en">—</b></span>
+  <span><i class="dot" id="d-mo"></i>运动 <b id="mo">—</b></span>
+  <span><i class="dot" id="d-fa"></i>故障 <b id="fa">—</b></span>
+  <span>零点 <b id="zero">—</b> mV</span>
+  <span>用时 <b id="t">—</b> s</span>
+</div>
+<canvas id="chart"></canvas>
+<div class="legend">黄线 = 压降（相对悬空零点） · 虚线 = 目标压降</div>
+<script>
+const c=$id('chart'),g=c.getContext('2d');
+let hist=[];
+function $id(x){return document.getElementById(x)}
+async function tick(){
+  try{
+    const d=await (await fetch('/api/live',{cache:'no-store'})).json();
+    if(d.ok){
+      $id('phase').textContent=d.phase||'—';
+      $id('pos').textContent=d.pos??'—';
+      $id('volt').textContent=d.voltage??'—';
+      $id('drop').textContent=d.drop??'—';
+      $id('zero').textContent=d.zero??'—';
+      $id('en').textContent=d.enabled;
+      $id('mo').textContent=d.motion;
+      $id('fa').textContent=d.fault;
+      $id('t').textContent=(d.t||0).toFixed(1);
+      $id('d-en').className='dot '+(d.enabled==1?'on':'');
+      $id('d-mo').className='dot '+(d.motion==1?'on':'');
+      $id('d-fa').className='dot '+(d.fault!=0?'err':'');
+      $id('drop').className=d.drop!=null&&d.drop>d.target?('hot'):'';
+      if(d.drop!=null){hist.push([d.t,d.drop,d.target]);while(hist.length&&hist[0][0]<d.t-30)hist.shift()}
+    }
+  }catch(e){}
+  draw();setTimeout(tick,100);
+}
+function draw(){
+  const ratio=window.devicePixelRatio||1;
+  const w=c.width=c.clientWidth*ratio,h=c.height=c.clientHeight*ratio;
+  g.clearRect(0,0,w,h);
+  if(hist.length<2)return;
+  const pad=46,padT=12,padB=24,t1=hist[hist.length-1][0],t0=t1-30;
+  const target=hist[hist.length-1][2]||0;
+  const mx=Math.max(target*1.4,10,...hist.map(x=>x[1]));
+  const X=t=>pad+(t-t0)/30*(w-pad-8),Y=v=>h-padB-(v/1)/(mx/1)*(h-padT-padB);
+  g.strokeStyle='#33312a';g.lineWidth=1;g.font='11px Consolas';g.fillStyle='#948e81';
+  for(let i=0;i<=4;i++){const v=mx*i/4,y=Y(v);g.beginPath();g.moveTo(pad,y);g.lineTo(w-8,y);g.stroke();g.fillText(v.toFixed(0),6,y+4)}
+  g.setLineDash([5,4]);g.strokeStyle='#666';g.beginPath();g.moveTo(pad,Y(target));g.lineTo(w-8,Y(target));g.stroke();g.setLineDash([]);
+  g.strokeStyle='#ffb020';g.lineWidth=2;g.beginPath();
+  hist.forEach((p,i)=>{const x=X(p[0]),y=Y(p[1]);i?g.lineTo(x,y):g.moveTo(x,y)});
+  g.stroke();
+}
+tick();
+</script>
+</body>
+</html>

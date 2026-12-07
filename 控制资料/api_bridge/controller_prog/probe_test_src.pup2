@@ -1,0 +1,134 @@
+// 
+// probe_test.pup2
+// -------------------------------------
+// In-controller contact detection + constant-force hold (AGD200 standalone v4)
+// 
+// No #include: uplIO.pup2 declares its analog-read function with a float
+// return value, and this firmware rejects float function arguments.
+// AInPort / AbsTrgt / WaitTime are built-in keywords and need no library.
+// 
+// AGenData[] contract (int32 shared memory, readable/writable from PC):
+//   [1]  cmd        0=idle 1=start 2=stop
+//   [2]  zero mV    free-air reading, written by PC
+//   [3]  contact    contact position, counts, written by program
+//   [4]  target     target drop, mV, default 50
+//   [5]  band       tolerance band, mV, default 6
+//   [6]  step       hold step, counts, default 2
+//   [7]  travel     max travel from contact, counts, default 6000
+//   [8]  state      0=idle 1=approach 2=hold 3=protected stop
+//   [9]  drop       current drop, mV = zero - AInPort[1]
+//   [10] loops      loop counter
+//   [11] cmdpos     commanded position, counts
+//   [12] thresh     contact threshold, mV, default 10
+//   [13] protect    drop protection, mV, default 300
+//   [14] speed      approach speed, counts/s, default 600
+//   [15] astep      approach step, counts, default 4
+// 
+// Indentation must use spaces only, never Tab.
+// 
+
+main([10,30],[5,40],[800,1000])
+
+    // Run task 10 on thread 2, then let main end immediately
+    AProgRun[2], 2
+
+endofmain
+
+
+task: probe_ctrl{2}
+
+
+    AMotionMode = 1
+    APTPKeepMoving = 1
+    AAccel = 200000
+    ADecel = 200000
+
+    while (1)
+
+        AGenData[9] = AGenData[2] - AAInPort[1]
+        AGenData[10] = AGenData[10] + 1
+
+        // Stop command from PC, honored in any state
+        if (AGenData[1] == 2)
+            AStop
+            AGenData[8] = 0
+            AGenData[1] = 0
+        end
+
+        // Start: fill defaults, latch start position
+        if (AGenData[1] == 1)
+            AGenData[1] = 0
+            if (AGenData[4] == 0)
+                AGenData[4] = 50
+            end
+            if (AGenData[5] == 0)
+                AGenData[5] = 6
+            end
+            if (AGenData[6] == 0)
+                AGenData[6] = 2
+            end
+            if (AGenData[7] == 0)
+                AGenData[7] = 6000
+            end
+            if (AGenData[12] == 0)
+                AGenData[12] = 10
+            end
+            if (AGenData[13] == 0)
+                AGenData[13] = 300
+            end
+            if (AGenData[14] == 0)
+                AGenData[14] = 600
+            end
+            if (AGenData[15] == 0)
+                AGenData[15] = 4
+            end
+            AGenData[11] = APos
+            AGenData[3] = APos
+            ASpeed = AGenData[14]
+            AGenData[8] = 1
+        end
+
+        // Approach: advance commanded position, planner follows at ASpeed
+        if (AGenData[8] == 1)
+            AGenData[11] = AGenData[11] + AGenData[15]
+            AAbsTrgt = AGenData[11]
+            if (AGenData[9] > AGenData[12])
+                AStop
+                AGenData[11] = APos
+                AGenData[3] = APos
+                ASpeed = 200
+                AGenData[8] = 2
+            end
+        end
+
+        // Hold: back off when drop exceeds band, push in when below
+        if (AGenData[8] == 2)
+            if (AGenData[9] > AGenData[4] + AGenData[5])
+                AGenData[11] = AGenData[11] - AGenData[6]
+            end
+            if (AGenData[9] < AGenData[4] - AGenData[5])
+                AGenData[11] = AGenData[11] + AGenData[6]
+            end
+            AAbsTrgt = AGenData[11]
+        end
+
+        // Dual protection: drop limit, travel limit
+        if (AGenData[9] > AGenData[13])
+            AStop
+            AGenData[8] = 3
+        end
+        if (AGenData[11] - AGenData[3] > AGenData[7])
+            AStop
+            AGenData[8] = 3
+        end
+
+        // Stay put after a protected stop, wait for PC reset
+        if (AGenData[8] == 3)
+            AStop
+        end
+
+        AWaitTime, 1
+
+    end
+
+endoftask

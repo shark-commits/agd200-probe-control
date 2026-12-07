@@ -1,0 +1,4 @@
+﻿时间,力/N,电压/V,位置/counts,硬件阶段,上位机状态,备注
+00:44:10.269,,,,,Fault,"急停：配置失败：禁止下发 →
+  标定未完成：模拟输入 Gain（单位手册未给）、应变仪档位（±25 / ±50 με）、1 force-unit ↔ N、με ↔ N、1 count ↔ μm、F_TARGET（force-units）、软限位上限（数值较大，新机构重标）、软限位下限（数值较小，新机构重标）
+  下发参数缺失（否则会变成 0 指令）：接近目标位置 ApproachTarget_Counts、接近速度 ApproachSpeed、慢速接近速度 SlowApproachSpeed、慢速接近阈值 SlowApproachThreshold_Counts、抬刀位置 RetractTarget_Counts、抬刀速度 RetractSpeed、自动切力控阈值 ForceAInTh（手册：填 0 = 禁用触发）"

@@ -1,0 +1,49 @@
+{
+  "parameters": {
+    "selftest": false,
+    "ip": "172.1.1.101",
+    "out": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\首次自动接触保持_20261205_171852.csv",
+    "start_pos": -3140,
+    "center_test_seconds": 0.0,
+    "travel_speed": 100,
+    "home_offset": 3000,
+    "down_direction": 1,
+    "speed": 60,
+    "step": 4,
+    "park_end": false,
+    "hold_travel": 120,
+    "lost_contact_seconds": 0.15,
+    "seek_travel": 2800,
+    "contact_mv": 10.0,
+    "zero_sigma_mv": 5.0,
+    "target_mv": 20.0,
+    "band_mv": 3.0,
+    "max_drop_mv": 80.0,
+    "scan_seconds": 3.0,
+    "margin": 200,
+    "tolerance": 1,
+    "max_jump": 4000,
+    "input_limit_mv": 9500.0,
+    "seek_timeout": 90.0,
+    "move_timeout": 15.0,
+    "stop_timeout": 1.0,
+    "view_port": 0
+  },
+  "before": {
+    "APos": -3139,
+    "AMotorOn": 1,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "APosErr": 0,
+    "AMotorCurr": -93
+  },
+  "success": true,
+  "after": {
+    "APos": -3139,
+    "AMotorOn": 1,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "APosErr": 1,
+    "AMotorCurr": -93
+  }
+}

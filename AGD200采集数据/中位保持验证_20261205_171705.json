@@ -1,0 +1,31 @@
+{
+  "before": {
+    "APos": -2,
+    "APosRef": -2,
+    "APosErr": 0,
+    "AMotorOn": 0,
+    "AMotionStat": 0,
+    "AConFlt": 1019,
+    "AMaxVel": 200000,
+    "ASpeed": 1000,
+    "AAccel": 100000,
+    "ADecel": 100000,
+    "AVelRef": 0,
+    "AMotorCurr": -4
+  },
+  "after": {
+    "APos": -3138,
+    "APosRef": -3140,
+    "APosErr": -1,
+    "AMotorOn": 1,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "AMaxVel": 200000,
+    "ASpeed": 1000,
+    "AAccel": 100000,
+    "ADecel": 100000,
+    "AVelRef": -52,
+    "AMotorCurr": -93
+  },
+  "success": true
+}

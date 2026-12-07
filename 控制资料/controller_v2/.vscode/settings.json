@@ -1,0 +1,17 @@
+{
+  // 本机只有 .NET 8 运行时，没有系统级 SDK；SDK 解压在 D 盘（未装进系统）。
+  // C# 扩展默认的新语言服务器靠 PATH 找 SDK，会报「找不到 SDK」，
+  // 所以这里显式切到 OmniSharp 并指到那份 SDK。装了全局 SDK 后可删这两行。
+  "dotnet.server.useOmnisharp": true,
+  "omnisharp.dotnetPath": "D:/dotnet-sdk-local/sdk/dotnet.exe",
+  "omnisharp.useModernNet": true,
+  "csharp.suppressDotnetInstallWarning": true,
+
+  // 让 VS Code 集成终端里的 dotnet build 也用这份 SDK（不改系统 PATH）。
+  "terminal.integrated.env.windows": {
+    "DOTNET_ROOT": "D:/dotnet-sdk-local/sdk",
+    "PATH": "D:/dotnet-sdk-local/sdk;${env:PATH}",
+    "DOTNET_CLI_TELEMETRY_OPTOUT": "1",
+    "DOTNET_NOLOGO": "1"
+  }
+}

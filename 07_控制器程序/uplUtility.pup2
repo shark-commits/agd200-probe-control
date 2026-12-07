@@ -1,0 +1,3 @@
+// uplUtility.pup2
+// Vendor library disabled: written for Central-i, uses keywords absent on
+// standalone v4 (AProgThread). Not needed by probe_test.pup2.

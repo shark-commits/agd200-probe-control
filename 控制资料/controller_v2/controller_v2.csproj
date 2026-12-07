@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    controller_v2 骨架：先不接硬件，不引用 AAMotion.dll，只依赖 .NET 基础库即可编译运行。
+
+    2026-11-10 调试记录：本机只有 .NET 8.0.15 运行时，没有 .NET SDK / Visual Studio，
+    旧工程的 net10.0-windows 在这台机器上编译不了。骨架是纯控制台、不含 WinForms，
+    因此降为 net8.0，装一份用户目录 SDK 即可 build + run。
+    接硬件时改三处：
+      1. 取消下面 PackageReference 的注释，引用 Agito.AAMotion 9.1.1
+      2. 需要界面时改回 net10.0-windows + UseWindowsForms，OutputType 改 WinExe
+      3. 新建 AamotionForceApi 实现 IForceControlApi，按 DLL 实际签名映射
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>ControllerV2</RootNamespace>
+  </PropertyGroup>
+
+  <!-- 接硬件时把下面这段整体取消注释（先确认包名/版本与实际 DLL 一致）：
+  <ItemGroup>
+    <PackageReference Include="Agito.AAMotion" Version="9.1.1" />
+  </ItemGroup>
+  -->
+
+  <ItemGroup>
+    <None Update="force_control_config.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

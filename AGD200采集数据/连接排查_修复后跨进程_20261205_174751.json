@@ -1,0 +1,20 @@
+[
+  {
+    "round": 1,
+    "returncode": 0,
+    "stdout": "{\"connected\": true, \"seconds\": 4.158, \"position\": 28316, \"fault\": 0}\nCLEAN_EXIT",
+    "stderr": ""
+  },
+  {
+    "round": 2,
+    "returncode": 0,
+    "stdout": "{\"connected\": true, \"seconds\": 4.128, \"position\": 28315, \"fault\": 0}\nCLEAN_EXIT",
+    "stderr": ""
+  },
+  {
+    "round": 3,
+    "returncode": 0,
+    "stdout": "{\"connected\": true, \"seconds\": 4.095, \"position\": 28315, \"fault\": 0}\nCLEAN_EXIT",
+    "stderr": ""
+  }
+]
