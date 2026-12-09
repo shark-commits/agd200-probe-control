@@ -16,9 +16,11 @@ import time
 
 from agito_bridge import connection_guard
 
-PCSUITE = r"E:\PCSuite"
+PCSUITE = os.path.abspath(os.environ.get("AGD200_PCSUITE", r"E:\PCSuite"))
 FW_VERSION = "3.0.42"        # AGD200-ET-2D02 实际固件，编译产物必须与之一致
-DEFAULT_SRC = r"C:\Users\贾毅然\Desktop\毕业设计\07_控制器程序\probe_test.pup2"
+DEFAULT_SRC = os.path.abspath(os.environ.get(
+    "AGD200_SOURCE", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), "07_控制器程序", "probe_test.pup2")))
 
 
 def bootstrap():
@@ -378,7 +380,7 @@ def build(src_path, ip="172.1.1.101", do_download=False, do_start=False, offline
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=DEFAULT_SRC)
-    ap.add_argument("--ip", default="172.1.1.101")
+    ap.add_argument("--ip", default=os.environ.get("AGD200_IP", "172.1.1.101"))
     ap.add_argument("--download", action="store_true")
     ap.add_argument("--start", action="store_true")
     ap.add_argument("--offline", action="store_true", help="使用本地关键字表离线编译")

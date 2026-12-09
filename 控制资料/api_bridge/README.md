@@ -58,7 +58,7 @@
 python check_ready.py
 ```
 
-脚本检查面板及后端进程，提示本机 TCP 399 的监听情况，然后用 14.0 工具链建立正式会话，只读验证 `AGenData[1]` 并断开。这一步可能按需启动本机 14.0 通讯服务。项目内两版 SDK 的会话和编译下载共用同一把跨进程锁。
+脚本检查面板及后端进程，提示本机 TCP 399 的监听情况，然后用 14.0 工具链建立正式会话，只读验证 `AGenData[1]` 并断开。这一步可能按需启动本机 14.0 通讯服务。新版连接同时持有旧项目锁和机器级锁，旧版工具及 UPL 编译流程使用旧项目锁。独立 PCSuite、其他电脑及未接入锁的程序仍需人工核对。
 
 - 退出码 `0`、输出 `[就绪]`，表示本次检查通过，可以运行 14.0 脚本。
 - 退出码 `1`、输出 `[冲突]`，按该段提示排查。单独的 `[提示] 399 端口有人监听` 无法区分 14.0 服务和面板的 12.1.1 服务，以后续会话验证和退出码为准。
@@ -88,3 +88,15 @@ python check_ready.py
 脚本逐项记录参数回读、确认 UPL 循环计数增长，每次都在当前起点执行 `ABegin` 并确认规划器状态。试验结束或异常退出后执行 `AStop` 并确认停稳，随后以设置的下探速度向上返回本次下探起点；回程要求电机使能、无故障且起点处于上方。到位和停稳确认后结束，回程失败写入 JSON。采样文件中的 `inband_count` 和 `stop_reason` 来自 GenData[27] 和 [33]，同一行各字段依次读取。CSV 的 phase 区分 trial 和 return，结果 JSON 记录停止核验、回程确认、试验结束原因及保持统计。
 
 `probe_run.py --status` 保持只读。运动试验入口复用上述流程，`--lift` 检查起点位置，抬升由现场操作完成。
+
+## 复用配置
+
+新版连接入口在 agd_link.py，实际实现和必要依赖位于本目录的 agd200_connection 包。需要 Windows、Python、pythonnet、配套 PCSuite 14.0 和相应运行环境。图形输出需要 matplotlib。本机已验证 Python 3.13、pythonnet 3.2.1、matplotlib 3.10.6，其他环境需自行验证。
+
+可通过环境变量 AGD200_PCSUITE、AGD200_IP、AGD200_DATA_DIR、AGD200_SOURCE 配置 PCSuite 目录、控制器地址、数据目录及 UPL 源码。未设置时，PCSuite 默认为 E:/PCSuite，控制器地址为 172.1.1.101，数据目录和源码路径根据项目目录确定。
+
+399 服务检查要求监听进程路径与配置的 PCSuite 下 AACommServer.exe 一致。新版桥接使用 ProgramData 中的所有权状态，首次部署需要正确初始化及权限配置。若出现 OWNERSHIP_STATE_UNINITIALIZED、访问拒绝或状态未知，应核实安装与现场会话状态。
+
+新版连接先取得旧项目锁再取得机器级锁，确认断开后释放两者。旧版工具断连失败后的清理语义仍待验证。安装版面板、PCSuite 和其他机器未必使用这些锁。
+
+本目录下运行 python -B -m unittest discover -s . -p test_shared_link*.py 和 python -B -m unittest discover -s . -p test_connection_diagnostics.py 可执行离线测试。python -B check_ready.py 执行只读预检，profile_reads.py 用于测量逐字段读取耗时。

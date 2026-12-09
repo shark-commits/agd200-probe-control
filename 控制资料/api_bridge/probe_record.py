@@ -34,7 +34,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from agd_link import Link
 
-DATA_DIR = r"C:\Users\贾毅然\Desktop\毕业设计\AGD200采集数据"
+DATA_DIR = os.path.abspath(os.environ.get(
+    "AGD200_DATA_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__)))), "AGD200采集数据")))
 FIELDS = ("t_s", "pos", "posref", "cmdpos", "velref", "poserr", "input_mv",
           "zero_mv", "drop_mv", "state", "step", "stable", "loops", "err")
 
@@ -133,7 +135,7 @@ def main(argv=None):
     ap.add_argument("--name", required=True, help="测试名，用于文件名")
     ap.add_argument("--seconds", type=float, default=20.0)
     ap.add_argument("--interval", type=float, default=0.05, help="采样间隔 s")
-    ap.add_argument("--ip", default="172.1.1.101")
+    ap.add_argument("--ip", default=os.environ.get("AGD200_IP", "172.1.1.101"))
     args = ap.parse_args(argv)
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
