@@ -75,6 +75,35 @@ def bootstrap():
     return System, loaded
 
 
+def verify_server_listener():
+    """Verify the executable owning TCP 399 before using an existing service."""
+    import json
+    import subprocess
+
+    query = ("$c = @(Get-NetTCPConnection -LocalPort 399 -State Listen "
+             "-ErrorAction Stop); "
+             "$c | ForEach-Object { $p = Get-CimInstance Win32_Process "
+             "-Filter \"ProcessId=$($_.OwningProcess)\"; "
+             "[PSCustomObject]@{pid=$_.OwningProcess; path=$p.ExecutablePath} } "
+             "| ConvertTo-Json -Compress")
+    try:
+        result = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", query],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+            timeout=10, check=True)
+        listeners = json.loads(result.stdout)
+        if isinstance(listeners, dict):
+            listeners = [listeners]
+        expected = os.path.normcase(os.path.realpath(os.path.join(PCSUITE, "AACommServer.exe")))
+        if not listeners or any(not item.get("path") or
+                                os.path.normcase(os.path.realpath(item["path"])) != expected
+                                for item in listeners):
+            raise RuntimeError("399 端口服务身份不匹配: %s" % listeners)
+        return listeners
+    except (subprocess.SubprocessError, OSError, ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError("无法核实 399 端口监听进程: %s" % exc) from exc
+
+
 def ensure_server():
     """AACommServer 空闲会自己退出，连接前确保它在跑。"""
     import socket
@@ -93,6 +122,7 @@ def ensure_server():
             s.close()
 
     if port_open():
+        verify_server_listener()
         return True
     exe = os.path.join(PCSUITE, "AACommServer.exe")
     if not os.path.isfile(exe):
@@ -103,6 +133,7 @@ def ensure_server():
     for _ in range(60):
         time.sleep(0.25)
         if port_open():
+            verify_server_listener()
             return True
     return False
 

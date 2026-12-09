@@ -53,7 +53,12 @@ def main():
         problems.append("面板进程还在: %s — 关掉面板再跑脚本" % ", ".join(hits))
 
     if port_open(399):
-        print("[提示] 399 端口有人监听：可能是 14.0 服务（正常），也可能是面板的 12.1.1（冲突）。")
+        try:
+            from upl_build import verify_server_listener
+            listeners = verify_server_listener()
+            print("[OK] 399 服务: %s" % listeners)
+        except Exception as exc:
+            problems.append("399 服务核验失败: %s" % exc)
     else:
         print("[OK] 399 端口空闲，14.0 服务会按需自启。")
 
