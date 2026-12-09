@@ -1,0 +1,61 @@
+{
+  "requested": {
+    "name": "V5保持30秒_重复1",
+    "down_limit": -8000,
+    "target": 50,
+    "band": 6,
+    "travel": 10000,
+    "speed": 200,
+    "gain10": 36,
+    "minstep": 2,
+    "maxstep": 8,
+    "maxdepth": 200,
+    "protect": 300,
+    "lift": null,
+    "hold": 30.0,
+    "interval": 0.05,
+    "timeout": 220.0
+  },
+  "readback": {
+    "AGenData[1]": 0,
+    "AGenData[2]": -59,
+    "AGenData[4]": 50,
+    "AGenData[5]": 6,
+    "AGenData[6]": 2,
+    "AGenData[7]": 10000,
+    "AGenData[8]": 0,
+    "AGenData[12]": 10,
+    "AGenData[13]": 300,
+    "AGenData[14]": 200,
+    "AGenData[20]": 200,
+    "AGenData[23]": 36,
+    "AGenData[24]": 8,
+    "AGenData[26]": 60,
+    "AGenData[29]": 80,
+    "AGenData[32]": -8000,
+    "AGenData[34]": 5,
+    "APTPKeepMoving": 1,
+    "AAccel": 200000,
+    "ADecel": 200000,
+    "ASpeed": 200,
+    "AAbsTrgt": -20001
+  },
+  "stop_confirmed": true,
+  "return_started": true,
+  "return_confirmed": true,
+  "start_pos_counts": -20001,
+  "stop_pos_counts": [
+    -14210,
+    -14215
+  ],
+  "return_target_counts": -20001,
+  "return_pos_counts": -20002,
+  "outcome": "保持完成",
+  "hold_statistics": {
+    "samples": 491,
+    "mean_mv": 50.23217922606925,
+    "population_std_mv": 10.686948048488677,
+    "in_band_fraction": 0.5987780040733197
+  },
+  "passed": true
+}

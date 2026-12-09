@@ -1,7 +1,8 @@
 """状态门控离线仿真。标签来自合成场景，不使用真实接触判定。"""
 import csv
-import math
 import statistics
+
+from zero_compensation import ProbeState, ZeroCompensator
 from pathlib import Path
 
 import importlib.util
@@ -28,20 +29,16 @@ def schedule(t, scenario, delay):
     return not (40 <= t < 80)
 
 def simulate(rows, amp, shape, tau, rate, scenario, delay):
-    b = statistics.median(r["input_mv"] for r in rows if r["t_s"] <= 5)
-    last = rows[0]["t_s"]
+    baseline = statistics.median(r["input_mv"] for r in rows if r["t_s"] <= 5)
+    tracker = ZeroCompensator(tau, rate)
+    tracker.initialize([baseline], rows[0]["t_s"], ProbeState.CLEAR)
     out = []
     for r in rows:
         t = r["t_s"]
-        dt = t-last
-        if dt < 0:
-            raise ValueError("时间倒退")
-        last = t
-        y = r["input_mv"] - event(t,amp,shape)
-        if schedule(t,scenario,delay):
-            change = -math.expm1(-dt/tau)*(y-b)
-            b += max(-rate*dt,min(rate*dt,change))
-        out.append((t,b,b-y))
+        y = r["input_mv"] - event(t, amp, shape)
+        state = ProbeState.CLEAR if schedule(t, scenario, delay) else ProbeState.CONTACT
+        result = tracker.update(t, y, state)
+        out.append((t, result.zero_mv, result.drop_mv))
     return out
 
 def avg(values):
