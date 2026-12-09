@@ -14,18 +14,11 @@
 与零宽补偿器共用 ProbeState 枚举，保持状态语义一致。
 """
 from dataclasses import dataclass
-from enum import Enum
 import math
 import statistics
 
 
-class ProbeState(Enum):
-    CLEAR = "confirmed_clear"
-    APPROACH = "approach"
-    CONTACT_CONFIRM = "contact_confirm"
-    CONTACT = "contact"
-    SEPARATION_CONFIRM = "separation_confirm"
-    UNKNOWN = "unknown"
+from zero_compensation import ProbeState
 
 
 @dataclass(frozen=True)
@@ -52,6 +45,8 @@ class DriftPredictor:
         self.k0 = None
         self.t0 = None
         self.window = []      # [(t, input)] 当前 CLEAR 连续窗口
+        self.previous_time_s = None
+        self.was_clear = False
 
     @staticmethod
     def _ols_slope(xs, ys):
@@ -72,17 +67,24 @@ class DriftPredictor:
             raise ValueError("初始化样本必须有限")
         if not math.isfinite(time_s):
             raise ValueError("时间必须有限")
-        self.window = [(t, v) for t, v in samples if t <= time_s]
-        self.z0 = self.window[-1][1]
-        self.t0 = self.window[-1][0]
-        span = self.t0 - self.window[0][0]
+        if any(t > time_s for t, _ in samples):
+            raise ValueError("初始化样本不能晚于初始化时间")
+        if any(b[0] <= a[0] for a, b in zip(samples, samples[1:])):
+            raise ValueError("初始化样本时间必须严格递增")
+        window = list(samples)
+        cutoff = window[-1][0] - self.min_window_s
+        while len(window) > 2 and window[1][0] <= cutoff:
+            window.pop(0)
+        span = window[-1][0] - window[0][0]
+        rate = 0.0
         if span >= self.min_window_s:
-            xs = [t - self.window[0][0] for t, _ in self.window]
-            ys = [v for _, v in self.window]
-            k = self._ols_slope(xs, ys)
-            self.k0 = max(-self.max_rate_mv_s, min(self.max_rate_mv_s, k))
-        else:
-            self.k0 = 0.0
+            rate = self._ols_slope([t for t, _ in window], [v for _, v in window])
+        self.window = window
+        self.z0 = window[-1][1]
+        self.t0 = window[-1][0]
+        self.k0 = max(-self.max_rate_mv_s, min(self.max_rate_mv_s, rate))
+        self.previous_time_s = time_s
+        self.was_clear = True
         return self.z0
 
     def update(self, time_s, input_mv, state):
@@ -92,15 +94,21 @@ class DriftPredictor:
             raise ValueError("状态必须是 ProbeState")
         if not math.isfinite(time_s) or not math.isfinite(input_mv):
             raise ValueError("时间与输入必须有限")
-        if time_s < self.t0:
+        if time_s < self.previous_time_s:
             raise ValueError("时间不能倒退")
 
         if state is ProbeState.CLEAR:
-            # 悬空：在滚动窗口内重新估计 Z0（窗口末值）与 k0（窗口斜率）。
-            # 窗口最多保留 min_window_s 的样本，避免过老数据稀释新速率。
-            self.window.append((time_s, input_mv))
+            if not self.was_clear:
+                self.window = []
+                self.k0 = 0.0
+            if self.window and time_s == self.window[-1][0]:
+                self.window[-1] = (time_s, input_mv)
+            else:
+                self.window.append((time_s, input_mv))
             cutoff = time_s - self.min_window_s
-            while len(self.window) > 2 and self.window[0][0] < cutoff:
+            # Retain the sample immediately before the boundary so irregular
+            # sampling can provide at least the requested fitting duration.
+            while len(self.window) > 2 and self.window[1][0] <= cutoff:
                 self.window.pop(0)
             span = time_s - self.window[0][0]
             self.z0 = input_mv
@@ -108,12 +116,13 @@ class DriftPredictor:
             if span >= self.min_window_s:
                 xs = [t - self.window[0][0] for t, _ in self.window]
                 ys = [v for _, v in self.window]
-                k = self._ols_slope(xs, ys)
-                self.k0 = max(-self.max_rate_mv_s, min(self.max_rate_mv_s, k))
+                rate = self._ols_slope(xs, ys)
+                self.k0 = max(-self.max_rate_mv_s, min(self.max_rate_mv_s, rate))
             predicting = False
         else:
-            # 非 CLEAR：冻结参数，按线性模型外推，绝不读取 input_mv 更新参数
             predicting = True
+        self.was_clear = state is ProbeState.CLEAR
+        self.previous_time_s = time_s
 
         zero = self.z0 + self.k0 * (time_s - self.t0)
         signal = input_mv - zero

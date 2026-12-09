@@ -61,13 +61,24 @@ def main():
         resid_fix = [r["input"] - zfix for r in ev]
         k_fix = ols(tt, resid_fix)
 
-        # 冻结版补偿器
-        z = ZeroCompensator(5.0, 1.0)
-        z.initialize([v for _, v in init], init_time, ZeroState.CLEAR)
-        resid_zero = []
-        for r in ev:
-            resid_zero.append(z.update(r["t"], r["input"], ZeroState.CLEAR).signal_mv)
-        k_zero = ols(tt, resid_zero)
+        # 比例外推和固定冻结使用同一接触门控。
+        # 持续悬空跟踪单列，不能作为同门控条件的冻结对照。
+        frozen = ZeroCompensator(5.0, 1.0)
+        frozen.initialize([v for _, v in init], init_time, ZeroState.CLEAR)
+        tracking = ZeroCompensator(5.0, 1.0)
+        tracking.initialize([v for _, v in init], init_time, ZeroState.CLEAR)
+        resid_frozen = []
+        resid_tracking = []
+        for r in recs:
+            if r["t"] <= init_time:
+                continue
+            freeze_result = frozen.update(r["t"], r["input"], ZeroState.CONTACT)
+            track_result = tracking.update(r["t"], r["input"], ZeroState.CLEAR)
+            if r["t"] >= ev_start:
+                resid_frozen.append(freeze_result.signal_mv)
+                resid_tracking.append(track_result.signal_mv)
+        k_zero = ols(tt, resid_frozen)
+        k_tracking = ols(tt, resid_tracking)
 
         # 比例预测：模拟真实测量——初始化后进入冻结期，用 CLEAR 阶段估的
         # Z0/k0 外推，冻结期不读取输入更新参数。
@@ -81,9 +92,10 @@ def main():
 
         rows_out.append({
             "dataset": label,
-            "fixed_slope": k_fix, "zero_slope": k_zero, "pred_slope": k_pred,
+            "fixed_slope": k_fix, "zero_slope": k_zero, "tracking_slope": k_tracking, "pred_slope": k_pred,
             "fixed_std": statistics.pstdev(resid_fix),
-            "zero_std": statistics.pstdev(resid_zero),
+            "zero_std": statistics.pstdev(resid_frozen),
+            "tracking_std": statistics.pstdev(resid_tracking),
             "pred_std": statistics.pstdev(resid_pred),
             "pred_rate_final": p.k0,
         })
@@ -97,7 +109,7 @@ def main():
                         for k, v in r.items()})
     print("已写", out)
     print("%-14s %10s %10s %10s | %8s %8s %8s" %
-          ("数据", "固定斜率", "冻结版斜率", "预测斜率", "固定std", "冻结std", "预测std"))
+          ("数据", "固定斜率", "冻结斜率", "预测斜率", "固定std", "冻结std", "预测std"))
     for r in rows_out:
         print("%-14s %+10.4f %+10.4f %+10.4f | %8.3f %8.3f %8.3f" %
               (r["dataset"], r["fixed_slope"], r["zero_slope"], r["pred_slope"],
