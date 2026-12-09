@@ -1,0 +1,8 @@
+﻿t_s,state,note
+0.0,CLEAR_INIT,起点 -20000 counts，悬空停稳
+5.022,CLEAR_TRACK,悬空基线中位数 -55 mV
+10.041,APPROACH,下行前冻结；基线 -55 mV，低速 200 counts/s
+36.22,CONTACT,原始输入短时下降判接触：Δ=193 mV 连续 4 帧，pos=-14776
+41.229,SEPARATION_CONFIRM,回撤开始，零点继续冻结
+67.31,CLEAR_RECOV,回到起点 -19980，确认悬空，恢复跟踪
+107.403,DONE,恢复观察完成
