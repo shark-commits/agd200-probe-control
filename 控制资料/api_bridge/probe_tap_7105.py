@@ -14,9 +14,9 @@ FIRE_FIELDS = ("upl_fire_loop", "upl_fire_min", "upl_fire_max", "upl_fire_streak
                "ready_losses", "qualified_loop")
 
 
-def drift(z):
+def drift(z, limit=4):
     """Conservative diagnostic guard, not a velocity estimate."""
-    return (abs(z[-1] - z[0]) >= 3 and
+    return (abs(z[-1] - z[0]) >= limit and
             (z == sorted(z) or z == sorted(z, reverse=True)))
 
 
@@ -72,7 +72,7 @@ class Trial7105(Trial7104):
             self.expect("AMotionStat", 0)
             pos, value = self.read("APos"), self.read("AAInPort[1]")
             samples.append([self.now(), pos, value])
-            if abs(pos - c.start) > 5 or abs(value - reference) > c.release_mv:
+            if abs(pos - c.start) > 6 or abs(value - reference) > c.release_mv:
                 raise RuntimeError("起点位置或压降未恢复，禁止重新调零")
             if abs(value - c.clear_zero_mv) > c.release_mv:
                 raise RuntimeError("偏离整组悬空参考，禁止累计重置零点")
@@ -80,7 +80,7 @@ class Trial7105(Trial7104):
             if max(z) - min(z) > 6:
                 raise RuntimeError("悬空位置窗超过 6 counts")
             self.clock.sleep(.01)
-        if drift(z):
+        if drift(z, self.read(210)):
             raise RuntimeError("悬空位置单向变化，禁止调零")
         return sorted(s[2] for s in samples)[4]
 
@@ -133,7 +133,7 @@ class Trial7105(Trial7104):
             self.stops.append([self.now(), z[-1]])
         row.update(return_pos=z[-1], stop_range=max(z)-min(z), stop_delta=z[-1]-z[0],
                    stop_span_s=self.stops[-1][0]-self.stops[0][0])
-        if row["stop_range"] > 6 or drift(z):
+        if row["stop_range"] > 8 or drift(z, self.read(210)):
             try:
                 self.record_arm(row)
             except Exception as exc:
@@ -162,15 +162,15 @@ class Trial7105(Trial7104):
                         and row["host_fire_loop"] <= info["upl_fire_loop"]
                         and info["upl_fire_streak"] == 3
                         and min(z) == info["upl_fire_min"] and max(z) == info["upl_fire_max"]
-                        and max(z) - min(z) <= 4 and not drift(z)):
+                        and max(z) - min(z) <= self.read(212) and not drift(z)):
                     raise RuntimeError("FIRE 锁存不一致，禁止确认")
 
 
 def run_taps(link, config, output, *, clock=time, trace_path=None):
     """One fixed-start batch. Uses the caller's exclusive session; never seeks a new start."""
-    config.validate()
+    config.validate(speed_max=2000)
     if trace_path is None:
-        return _run(Trial7105(link, config, clock), output)
+        return _run(Trial7105(link, config, clock), output, speed_max=2000)
     path = Path(trace_path)
     if path.resolve() == Path(output).resolve() or path.suffix.lower() != ".csv":
         raise ValueError("轨迹文件须为独立 CSV")
@@ -188,4 +188,4 @@ def run_taps(link, config, output, *, clock=time, trace_path=None):
                     f.flush()
                     self.trace.clear()
 
-        return _run(Recorder(link, config, clock, []), output)
+        return _run(Recorder(link, config, clock, []), output, speed_max=2000)

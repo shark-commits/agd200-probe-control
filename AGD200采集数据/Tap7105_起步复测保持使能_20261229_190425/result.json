@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-29T19:04:25.907902",
+  "folder": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_起步复测保持使能_20261229_190425",
+  "mode": "AStop 后保持使能 3 s 以捕获突释",
+  "phase1": "guard_stop",
+  "action": "guard_stop",
+  "final": {
+    "AMotorOn": 0,
+    "AConFlt": 0,
+    "APos": -6,
+    "APosRef": -6,
+    "AMotionStat": 0,
+    "ARecStat[1]": 2
+  }
+}

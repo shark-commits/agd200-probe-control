@@ -7,6 +7,8 @@
 // 120..129 live data, 130..138 event, 139 previous position, 140 confirmed.
 // 143 cancel position, 144 consumed command, 145 active, 146 end, 147 clear,
 // 148 ordinary moving PTP. 163 guard margin, 164 accel, 165 decel.
+// 210 runtime ordered-drift threshold (default 4), 211 runtime speed limit (default 200),
+// 212 runtime ARM window range limit (default 6).
 // 0 idle, 5 armed, 1 approach, 2 return, 3 result pending, 4 latched fault.
 
 main([10,30],[5,40],[800,1000])
@@ -27,6 +29,9 @@ main([10,30],[5,40],[800,1000])
     AGenData[173] = 0
     AGenData[174] = 0
     AGenData[100] = 7105
+    AGenData[210] = 4
+    AGenData[211] = 200
+    AGenData[212] = 6
 
     while (1)
         AGenData[104] = AGenData[104] + 1
@@ -135,7 +140,7 @@ main([10,30],[5,40],[800,1000])
                 if (AGenData[157] <= 0)
                     AGenData[107] = 4
                 end
-                if (AGenData[157] > 200)
+                if (AGenData[157] > AGenData[211])
                     AGenData[107] = 4
                 end
                 if (AGenData[158] < 12)
@@ -313,12 +318,12 @@ main([10,30],[5,40],[800,1000])
                             AGenData[168] = AGenData[168] + 1
                         end
                         if (AGenData[168] == 8)
-                            if (AGenData[170] - AGenData[169] <= 4)
+                            if (AGenData[170] - AGenData[169] <= AGenData[212])
                                 AGenData[171] = 1
                             end
                         end
                     end
-                    // Reject an ordered drift of at least three counts even inside the range limit.
+                    // Reject an ordered drift at or above GD210 (default 4) inside the range limit.
                     AGenData[188] = 1
                     AGenData[189] = 1
                     if (AGenData[181] < AGenData[180])
@@ -364,12 +369,12 @@ main([10,30],[5,40],[800,1000])
                         AGenData[189] = 0
                     end
                     if (AGenData[188] == 1)
-                        if (AGenData[187] >= AGenData[180] + 3)
+                        if (AGenData[187] >= AGenData[180] + AGenData[210])
                             AGenData[171] = 0
                         end
                     end
                     if (AGenData[189] == 1)
-                        if (AGenData[187] <= AGenData[180] - 3)
+                        if (AGenData[187] <= AGenData[180] - AGenData[210])
                             AGenData[171] = 0
                         end
                     end

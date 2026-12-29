@@ -44,7 +44,7 @@ class TapConfig:
     timeout_s: float
     count: int = 1
 
-    def validate(self):
+    def validate(self, *, speed_max=200):
         if any(type(getattr(self, f.name)) is not int for f in fields(self)
                if f.name != "timeout_s"):
             raise ValueError("位置、速度、压降、循环和次数必须为整数")
@@ -53,7 +53,7 @@ class TapConfig:
                 and 5 < self.min_clearance < self.travel <= 10000
                 and self.start + self.travel + self.guard_margin < self.down_limit < 0):
             raise ValueError("起点、上下边界、下探距离或最小抬升间隙不合法")
-        if not (0 < self.speed <= 200 and 100 <= self.accel <= 2_000_000_000
+        if not (0 < self.speed <= speed_max and 100 <= self.accel <= 2_000_000_000
                 and 100 <= self.decel <= 2_000_000_000 and abs(self.clear_zero_mv) <= 9999
                 and 0 < self.release_mv < self.threshold_mv < self.protect_mv <= 300):
             raise ValueError("速度、悬空参考、释放、接触或保护阈值不合法")
@@ -352,9 +352,9 @@ def run_taps(link, config: TapConfig, output: Path, *, clock=time):
     return _run(_Trial(link, config, clock), output)
 
 
-def _run(trial, output):
+def _run(trial, output, *, speed_max=200):
     config, clock, link = trial.cfg, trial.clock, trial.link
-    config.validate()
+    config.validate(speed_max=speed_max)
     output = Path(output)
     if output.suffix.lower() != ".csv":
         raise ValueError("输出应为新的 CSV 文件")

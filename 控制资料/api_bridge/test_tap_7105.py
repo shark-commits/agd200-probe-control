@@ -96,11 +96,12 @@ class Test7105(unittest.TestCase):
 
     def test_ordered_slow_motion(self):
         self.arm()
-        for z in [0,0,1,1,2,2,3,3]:
+        for z in [0,0,1,1,2,2,3,4]:
             self.sample(z)
         self.assertEqual(self.g[171],0)
-        self.assertTrue(drift([1,1,0,0,-1,-2]))
+        self.assertTrue(drift([1,1,0,0,-1,-3]))
         self.assertFalse(drift([1,-1,1,-2]))
+        self.assertFalse(drift([0,0,1,1,2,2,3,3]))
 
     def test_no_fire_before_three_windows(self):
         self.arm()
@@ -158,7 +159,7 @@ class Test7105(unittest.TestCase):
 
     def test_stop_rejection_keeps_all_samples(self):
         rd = self.b.rd
-        positions = iter([-300,-304,-297]+[-300]*8)
+        positions = iter([-300,-309,-297]+[-300]*8)
         def read(key):
             if key == "APos" and "AStop" in self.b.commands:
                 return str(next(positions))
@@ -167,7 +168,7 @@ class Test7105(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError,"停机"):
             self.run_group(10)
         r, = self.read()
-        self.assertEqual((r["stop_confirmed"],r["stop_range"]),("False","7"))
+        self.assertEqual((r["stop_confirmed"],r["stop_range"]),("False","12"))
         self.assertEqual(len(json.loads(r["stop_samples"])),11)
         self.assertNotIn("AGenData[101]=13", self.b.commands)
 

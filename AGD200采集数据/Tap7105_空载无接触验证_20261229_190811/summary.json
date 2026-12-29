@@ -1,0 +1,39 @@
+{
+  "time": "2026-12-29T19:08:22.109212",
+  "revision": 7105,
+  "zero_mv": -118,
+  "config": {
+    "upper": -23737,
+    "start": -18737,
+    "down_limit": -1000,
+    "travel": 600,
+    "min_clearance": 20,
+    "guard_margin": 500,
+    "speed": 200,
+    "accel": 100000,
+    "decel": 100000,
+    "clear_zero_mv": -118,
+    "release_mv": 30,
+    "threshold_mv": 80,
+    "protect_mv": 300,
+    "phase_loops": 20000,
+    "timeout_s": 60,
+    "count": 1
+  },
+  "error": "Tap 故障 2 到行程末未确认接触",
+  "folders": {
+    "events": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_空载无接触验证_20261229_190811\\events.csv",
+    "trace": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_空载无接触验证_20261229_190811\\trace.csv"
+  },
+  "final": {
+    "AMotorOn": 1,
+    "AConFlt": 0,
+    "APos": -18136,
+    "APosRef": -18137,
+    "AMotionStat": 0,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 4,
+    "AGenData[107]": 2,
+    "ARecStat[1]": 2
+  }
+}

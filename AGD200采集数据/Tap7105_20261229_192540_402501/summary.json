@@ -1,0 +1,51 @@
+{
+  "revision": 7105,
+  "synthetic": false,
+  "config": {
+    "upper": -19350,
+    "start": -14350,
+    "down_limit": -1000,
+    "travel": 600,
+    "min_clearance": 20,
+    "guard_margin": 500,
+    "speed": 200,
+    "accel": 100000,
+    "decel": 100000,
+    "clear_zero_mv": -182,
+    "release_mv": 30,
+    "threshold_mv": 80,
+    "protect_mv": 300,
+    "phase_loops": 20000,
+    "timeout_s": 60,
+    "count": 10
+  },
+  "start_local": "20261229_192540_402501",
+  "status": "aborted",
+  "error": "Tap 故障 9 悬空或触发距离不符",
+  "attempted": 6,
+  "valid": 5,
+  "planned": 10,
+  "completed": false,
+  "invalid": [
+    {
+      "point": "6",
+      "detail": "Tap 故障 9 悬空或触发距离不符",
+      "cleanup": "",
+      "fault": "9",
+      "subcode": "96",
+      "stop_confirmed": "True"
+    }
+  ],
+  "first_z_range_counts": 5,
+  "first_z_sample_std_counts": 2.345207879911715,
+  "peak_drop_mv": 139,
+  "max_return_error_counts": 2,
+  "host_fire_intervals_s": [
+    3.3689893999999185,
+    3.4041443999994954,
+    3.421348100000614,
+    3.5056879999992816
+  ],
+  "host_fire_interval_mean_s": 3.4250424749998274,
+  "group_elapsed_s": 17.727587800000038
+}

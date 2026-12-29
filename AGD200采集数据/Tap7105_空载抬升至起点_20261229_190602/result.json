@@ -1,0 +1,24 @@
+{
+  "time": "2026-12-29T19:06:02.577049",
+  "folder": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_空载抬升至起点_20261229_190602",
+  "target": -18737,
+  "speed": 200,
+  "before": {
+    "AMotorOn": 0,
+    "AConFlt": 0,
+    "APos": -3,
+    "APosRef": -3,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0,
+    "ARecStat[1]": 2
+  },
+  "action": "reached",
+  "final": {
+    "AMotorOn": 1,
+    "AConFlt": 0,
+    "APos": -18736,
+    "APosRef": -18737,
+    "AMotionStat": 0,
+    "ARecStat[1]": 2
+  }
+}

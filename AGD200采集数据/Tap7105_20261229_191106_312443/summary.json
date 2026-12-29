@@ -1,0 +1,46 @@
+{
+  "revision": 7105,
+  "synthetic": false,
+  "config": {
+    "upper": -23737,
+    "start": -18737,
+    "down_limit": -1000,
+    "travel": 600,
+    "min_clearance": 20,
+    "guard_margin": 500,
+    "speed": 200,
+    "accel": 100000,
+    "decel": 100000,
+    "clear_zero_mv": -145,
+    "release_mv": 30,
+    "threshold_mv": 80,
+    "protect_mv": 300,
+    "phase_loops": 20000,
+    "timeout_s": 60,
+    "count": 1
+  },
+  "start_local": "20261229_191106_312443",
+  "status": "aborted",
+  "error": "Tap 故障 2 到行程末未确认接触",
+  "attempted": 1,
+  "valid": 0,
+  "planned": 1,
+  "completed": false,
+  "invalid": [
+    {
+      "point": "1",
+      "detail": "Tap 故障 2 到行程末未确认接触",
+      "cleanup": "",
+      "fault": "2",
+      "subcode": "0",
+      "stop_confirmed": "True"
+    }
+  ],
+  "first_z_range_counts": null,
+  "first_z_sample_std_counts": null,
+  "peak_drop_mv": null,
+  "max_return_error_counts": null,
+  "host_fire_intervals_s": [],
+  "host_fire_interval_mean_s": null,
+  "group_elapsed_s": 3.7034796999996615
+}

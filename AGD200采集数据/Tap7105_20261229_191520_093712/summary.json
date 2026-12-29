@@ -1,0 +1,54 @@
+{
+  "revision": 7105,
+  "synthetic": false,
+  "config": {
+    "upper": -23737,
+    "start": -18737,
+    "down_limit": -1000,
+    "travel": 5000,
+    "min_clearance": 20,
+    "guard_margin": 500,
+    "speed": 200,
+    "accel": 100000,
+    "decel": 100000,
+    "clear_zero_mv": -156,
+    "release_mv": 30,
+    "threshold_mv": 80,
+    "protect_mv": 300,
+    "phase_loops": 20000,
+    "timeout_s": 120,
+    "count": 10
+  },
+  "start_local": "20261229_191520_093712",
+  "status": "aborted",
+  "error": "偏离整组悬空参考，禁止累计重置零点",
+  "attempted": 9,
+  "valid": 8,
+  "planned": 10,
+  "completed": false,
+  "invalid": [
+    {
+      "point": "9",
+      "detail": "偏离整组悬空参考，禁止累计重置零点",
+      "cleanup": "",
+      "fault": "",
+      "subcode": "",
+      "stop_confirmed": "True"
+    }
+  ],
+  "first_z_range_counts": 30,
+  "first_z_sample_std_counts": 8.895223437328598,
+  "peak_drop_mv": 133,
+  "max_return_error_counts": 3,
+  "host_fire_intervals_s": [
+    47.803957699999955,
+    47.788700099999915,
+    47.65916590000006,
+    47.69260570000006,
+    47.713400399999955,
+    47.720657200000005,
+    47.577702800000225
+  ],
+  "host_fire_interval_mean_s": 47.70802711428574,
+  "group_elapsed_s": 429.16968220000035
+}

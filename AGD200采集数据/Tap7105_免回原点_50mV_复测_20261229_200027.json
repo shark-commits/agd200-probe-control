@@ -1,0 +1,56 @@
+{
+  "status": "aborted",
+  "error": "点 2: 停机或退出检查失败",
+  "config": {
+    "name": "Tap7105_免回原点_50mV_复测",
+    "first_start": -20000,
+    "upper": -25000,
+    "find_travel": 10000,
+    "lift": 250,
+    "travel": 600,
+    "speed": 200,
+    "threshold": 50,
+    "protect": 300,
+    "release": 30,
+    "count": 10
+  },
+  "stats": {
+    "find_first_z": -16256,
+    "ok": 1,
+    "attempted": 2,
+    "first_z_range": 0,
+    "first_z_std": 0.0,
+    "peak_max": 93,
+    "cycle_mean": 3.787
+  },
+  "first_event": {
+    "status": "ok",
+    "start_pos": "-20000",
+    "zero_mv": "-219",
+    "first_z_est": "-16256",
+    "first_drop_mv": "53",
+    "find_frames": 1273,
+    "source": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_复测_20261229_200027_find_trace.csv"
+  },
+  "points": [
+    {
+      "point": 1,
+      "start": -16506,
+      "zero": -223,
+      "first_z": -16256,
+      "peak": 93,
+      "elapsed": 3.7871116000005713
+    }
+  ],
+  "final": {
+    "AMotorOn": 1,
+    "AConFlt": 0,
+    "APos": -16506,
+    "AGenData[102]": 3,
+    "AGenData[107]": 0,
+    "ARecStat[1]": 2
+  },
+  "event_csv": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_复测_20261229_200027.csv",
+  "trace_csv": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_复测_20261229_200027_trace.csv",
+  "png": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_复测_20261229_200027.png"
+}

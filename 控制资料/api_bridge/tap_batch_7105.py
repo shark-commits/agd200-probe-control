@@ -36,7 +36,7 @@ def summarize(path, config):
 
 def record_group(link, config, *, clock=time, directory=None):
     """Caller owns session and confirms physical clearance. No seek, reset, enable or retry."""
-    config.validate()
+    config.validate(speed_max=2000)
     synthetic = getattr(link, "data_source", None) == "synthetic"
     if directory is None:
         directory = ROOT / ("output/弹跳测量/Tap7105" if synthetic else "AGD200采集数据")

@@ -1,0 +1,128 @@
+{
+  "status": "ok",
+  "error": null,
+  "config": {
+    "name": "Tap7105_免回原点_50mV",
+    "first_start": -20000,
+    "upper": -25000,
+    "find_travel": 10000,
+    "lift": 250,
+    "travel": 600,
+    "speed": 200,
+    "threshold": 50,
+    "protect": 300,
+    "release": 30,
+    "count": 10
+  },
+  "stats": {
+    "find_first_z": -16261,
+    "ok": 10,
+    "attempted": 10,
+    "first_z_range": 9,
+    "first_z_std": 2.496664441476534,
+    "peak_max": 115,
+    "cycle_mean": 3.766
+  },
+  "first_event": {
+    "status": "ok",
+    "start_pos": "-20000",
+    "zero_mv": "-202",
+    "first_z_est": "-16261",
+    "first_drop_mv": "52",
+    "find_frames": 1277,
+    "source": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_20261229_195822_find_trace.csv"
+  },
+  "points": [
+    {
+      "point": 1,
+      "start": -16511,
+      "zero": -225,
+      "first_z": -16252,
+      "peak": 92,
+      "elapsed": 3.7121017999998003
+    },
+    {
+      "point": 2,
+      "start": -16511,
+      "zero": -225,
+      "first_z": -16253,
+      "peak": 81,
+      "elapsed": 3.7411885999999868
+    },
+    {
+      "point": 3,
+      "start": -16511,
+      "zero": -218,
+      "first_z": -16247,
+      "peak": 101,
+      "elapsed": 3.844804700000168
+    },
+    {
+      "point": 4,
+      "start": -16511,
+      "zero": -225,
+      "first_z": -16251,
+      "peak": 91,
+      "elapsed": 3.879232399999637
+    },
+    {
+      "point": 5,
+      "start": -16511,
+      "zero": -219,
+      "first_z": -16253,
+      "peak": 84,
+      "elapsed": 3.729804300000069
+    },
+    {
+      "point": 6,
+      "start": -16511,
+      "zero": -222,
+      "first_z": -16255,
+      "peak": 88,
+      "elapsed": 3.6880221000001256
+    },
+    {
+      "point": 7,
+      "start": -16511,
+      "zero": -219,
+      "first_z": -16254,
+      "peak": 81,
+      "elapsed": 3.7502623000000312
+    },
+    {
+      "point": 8,
+      "start": -16511,
+      "zero": -222,
+      "first_z": -16252,
+      "peak": 115,
+      "elapsed": 3.799240700000155
+    },
+    {
+      "point": 9,
+      "start": -16511,
+      "zero": -225,
+      "first_z": -16254,
+      "peak": 96,
+      "elapsed": 3.8141486999993504
+    },
+    {
+      "point": 10,
+      "start": -16511,
+      "zero": -225,
+      "first_z": -16256,
+      "peak": 83,
+      "elapsed": 3.7006951000003028
+    }
+  ],
+  "final": {
+    "AMotorOn": 1,
+    "AConFlt": 0,
+    "APos": -16512,
+    "AGenData[102]": 0,
+    "AGenData[107]": 0,
+    "ARecStat[1]": 2
+  },
+  "event_csv": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_20261229_195822.csv",
+  "trace_csv": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_20261229_195822_trace.csv",
+  "png": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_免回原点_50mV_20261229_195822.png"
+}
