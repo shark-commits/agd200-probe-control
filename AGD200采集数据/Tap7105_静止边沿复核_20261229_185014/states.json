@@ -1,0 +1,39 @@
+{
+  "initial": {
+    "AMotorOn": "0",
+    "AMotionStat": "0",
+    "AConFlt": "1019",
+    "APos": "-2",
+    "APosRef": "-3",
+    "AAbsTrgt": "-200",
+    "AMaxVel": "200000",
+    "AGenData[100]": "7105",
+    "AGenData[102]": "0",
+    "AGenData[107]": "0",
+    "ARecStat[1]": "4",
+    "AErrLog[1]": "16778235",
+    "AErrLog[2]": "219",
+    "AConFltSnapVal[7]": "-290",
+    "AConFltSnapVal[8]": "-262144",
+    "AConFltSnapVal[14]": "219"
+  },
+  "final": {
+    "AMotorOn": "0",
+    "AMotionStat": "0",
+    "AConFlt": "1019",
+    "APos": "-2",
+    "APosRef": "-2",
+    "AAbsTrgt": "-200",
+    "AMaxVel": "200000",
+    "AGenData[100]": "7105",
+    "AGenData[102]": "0",
+    "AGenData[107]": "0",
+    "ARecStat[1]": "4",
+    "AErrLog[1]": "16778235",
+    "AErrLog[2]": "219",
+    "AConFltSnapVal[7]": "-290",
+    "AConFltSnapVal[8]": "-262144",
+    "AConFltSnapVal[14]": "219"
+  },
+  "session": "SessionState.DISCONNECTED"
+}

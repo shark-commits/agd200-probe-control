@@ -1,0 +1,449 @@
+// Tap V1, independent of probe_test V5. One APPROACH and RETURN per FIRE.
+// See probe_tap.md. Positive counts go down. Do not auto-start on reboot.
+// No Begin/Stop, no motor enable, no force hold. Host owns the PTP planner.
+// 100 version, 101 command, 102 state, 103 heartbeat, 104 loop, 105 age,
+// 106 last heartbeat, 107 fault, 108 result sequence, 109 phase loops.
+// 110..119 + 141..142 + 163..165 host inputs, copied on ARM to 150..162,166..167.
+// 120..129 live data, 130..138 event, 139 previous position, 140 confirmed.
+// 143 cancel position, 144 consumed command, 145 active, 146 end, 147 clear,
+// 148 ordinary moving PTP. 163 guard margin, 164 accel, 165 decel.
+// 0 idle, 5 armed, 1 approach, 2 return, 3 result pending, 4 latched fault.
+
+main([10,30],[5,40],[800,1000])
+
+    AGenData[100] = 0
+    AGenData[101] = 0
+    AGenData[102] = 0
+    AGenData[103] = 0
+    AGenData[104] = 0
+    AGenData[107] = 0
+    AGenData[108] = 0
+    AGenData[119] = 0
+    AGenData[140] = 0
+    AGenData[100] = 7103
+
+    while (1)
+        AGenData[104] = AGenData[104] + 1
+        AGenData[120] = AAInPort[1]
+        AGenData[122] = APosRef
+        AGenData[123] = APosErr
+        AGenData[124] = AGenData[122] - AGenData[123]
+        AGenData[125] = AVelRef
+        AGenData[126] = AMotionStat
+        AGenData[144] = AGenData[101]
+        if (AGenData[144] != 0)
+            AGenData[101] = 0
+        end
+
+        // A result is immutable until acknowledged after planner stop.
+        if (AGenData[102] == 3)
+            if (AGenData[144] == 13)
+                if (AGenData[126] == 0)
+                    AGenData[102] = 0
+                end
+            end
+        end
+
+        if (AGenData[102] == 0)
+            if (AGenData[144] == 11)
+                AGenData[150] = AGenData[110]
+                AGenData[151] = AGenData[111]
+                AGenData[152] = AGenData[112]
+                AGenData[153] = AGenData[113]
+                AGenData[154] = AGenData[114]
+                AGenData[155] = AGenData[115]
+                AGenData[156] = AGenData[116]
+                AGenData[157] = AGenData[117]
+                AGenData[158] = AGenData[118]
+                AGenData[159] = AGenData[119]
+                AGenData[160] = AGenData[141]
+                AGenData[161] = AGenData[142]
+                AGenData[162] = AGenData[163]
+                AGenData[166] = AGenData[164]
+                AGenData[167] = AGenData[165]
+                AGenData[140] = 0
+                AGenData[138] = 0
+                AGenData[105] = 0
+                AGenData[106] = AGenData[103]
+                AGenData[109] = 0
+                if (AGenData[159] != AGenData[108] + 1)
+                    AGenData[107] = 4
+                end
+                if (AGenData[106] <= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[161] < -112500)
+                    AGenData[107] = 4
+                end
+                if (AGenData[152] >= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[162] < 10)
+                    AGenData[107] = 4
+                end
+                if (AGenData[162] > 10000)
+                    AGenData[107] = 4
+                end
+                if (AGenData[166] <= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[167] <= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[161] >= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[150] <= AGenData[161] + AGenData[162])
+                    AGenData[107] = 4
+                end
+                if (AGenData[150] >= AGenData[152])
+                    AGenData[107] = 4
+                end
+                if (AGenData[160] <= 5)
+                    AGenData[107] = 4
+                end
+                if (AGenData[151] <= AGenData[160])
+                    AGenData[107] = 4
+                end
+                if (AGenData[151] > 10000)
+                    AGenData[107] = 4
+                end
+                if (AGenData[153] < -9999)
+                    AGenData[107] = 4
+                end
+                if (AGenData[153] > 9999)
+                    AGenData[107] = 4
+                end
+                if (AGenData[156] <= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[156] >= AGenData[154])
+                    AGenData[107] = 4
+                end
+                if (AGenData[154] >= AGenData[155])
+                    AGenData[107] = 4
+                end
+                if (AGenData[155] > 300)
+                    AGenData[107] = 4
+                end
+                if (AGenData[157] <= 0)
+                    AGenData[107] = 4
+                end
+                if (AGenData[157] > 200)
+                    AGenData[107] = 4
+                end
+                if (AGenData[158] < 12)
+                    AGenData[107] = 4
+                end
+                if (AGenData[158] > 60000)
+                    AGenData[107] = 4
+                end
+                if (AGenData[126] != 0)
+                    AGenData[107] = 8
+                end
+                if (AGenData[107] == 0)
+                    AGenData[146] = AGenData[150] + AGenData[151]
+                    if (AGenData[146] + AGenData[162] >= AGenData[152])
+                        AGenData[107] = 3
+                    end
+                    AGenData[127] = AGenData[150]
+                end
+                AGenData[168] = 0
+                AGenData[102] = 5
+            end
+        end
+
+        AGenData[145] = 0
+        if (AGenData[102] == 1)
+            AGenData[145] = 1
+        end
+        if (AGenData[102] == 2)
+            AGenData[145] = 1
+        end
+        if (AGenData[102] == 5)
+            AGenData[145] = 1
+        end
+        if (AGenData[145] == 1)
+            AGenData[148] = 0
+            if (AGenData[126] == 1)
+                AGenData[148] = 1
+            end
+            if (AGenData[126] == 17)
+                AGenData[148] = 1
+            end
+            if (AGenData[126] == 33)
+                AGenData[148] = 1
+            end
+            if (AGenData[126] == 65)
+                AGenData[148] = 1
+            end
+            AGenData[121] = AGenData[153] - AGenData[120]
+            AGenData[109] = AGenData[109] + 1
+            AGenData[105] = AGenData[105] + 1
+            if (AGenData[106] != AGenData[103])
+                AGenData[106] = AGenData[103]
+                AGenData[105] = 0
+            end
+            if (AGenData[107] == 0)
+                if (AGenData[109] > AGenData[158])
+                    AGenData[107] = 7
+                end
+                if (AGenData[105] > 80)
+                    AGenData[107] = 6
+                end
+                if (AGenData[144] != 0)
+                    if (AGenData[102] != 5)
+                        AGenData[107] = 10
+                    end
+                end
+                if (AGenData[102] == 5)
+                    if (AGenData[144] != 0)
+                        if (AGenData[144] != 11)
+                            if (AGenData[144] != 12)
+                                AGenData[107] = 10
+                            end
+                        end
+                    end
+                    if (AGenData[124] < AGenData[150] - 5)
+                        AGenData[107] = 9
+                    end
+                    if (AGenData[124] > AGenData[150] + 5)
+                        AGenData[107] = 9
+                    end
+                    if (AGenData[122] != AGenData[150])
+                        AGenData[107] = 9
+                    end
+                    // AVelRef is diagnostic only. Qualify zero-distance PTP
+                    // independently of the host's stationary window before Begin.
+                    if (AGenData[126] != 0)
+                        if (AGenData[148] == 0)
+                            AGenData[107] = 8
+                        end
+                    end
+                    if (AGenData[126] == 0)
+                        AGenData[168] = 0
+                    end
+                    if (AGenData[148] == 1)
+                        if (AGenData[168] == 0)
+                            AGenData[169] = AGenData[124]
+                            AGenData[170] = AGenData[124]
+                        end
+                        if (AGenData[124] < AGenData[169])
+                            AGenData[169] = AGenData[124]
+                        end
+                        if (AGenData[124] > AGenData[170])
+                            AGenData[170] = AGenData[124]
+                        end
+                        if (AGenData[170] - AGenData[169] > 4)
+                            AGenData[107] = 9
+                        end
+                        if (AGenData[168] < 8)
+                            AGenData[168] = AGenData[168] + 1
+                        end
+                    end
+                    if (AGenData[121] > AGenData[156])
+                        AGenData[107] = 9
+                    end
+                    if (AGenData[121] < 0 - AGenData[156])
+                        AGenData[107] = 9
+                    end
+                end
+                if (AGenData[102] != 5)
+                    // Only ordinary PTP motion (including acceleration,
+                    // deceleration or smoothing). Stop requests take priority.
+                    if (AGenData[148] == 0)
+                        AGenData[107] = 8
+                    end
+                end
+                if (AMotorOn != 1)
+                    AGenData[107] = 8
+                end
+                if (AConFlt != 0)
+                    AGenData[107] = 8
+                end
+                if (APTPKeepMoving != 1)
+                    AGenData[107] = 8
+                end
+                if (ASpeed != AGenData[157])
+                    AGenData[107] = 8
+                end
+                if (ARelTrgt != 0)
+                    AGenData[107] = 8
+                end
+                if (AAbsTrgt != AGenData[127])
+                    AGenData[107] = 8
+                end
+                if (AAccel != AGenData[166])
+                    AGenData[107] = 8
+                end
+                if (ADecel != AGenData[167])
+                    AGenData[107] = 8
+                end
+                if (AGenData[123] >= AGenData[162])
+                    AGenData[107] = 3
+                end
+                if (AGenData[123] <= 0 - AGenData[162])
+                    AGenData[107] = 3
+                end
+                if (AGenData[144] == 99)
+                    AGenData[107] = 5
+                end
+                if (AGenData[124] >= AGenData[152])
+                    AGenData[107] = 3
+                end
+                if (AGenData[122] >= AGenData[152])
+                    AGenData[107] = 3
+                end
+                if (AGenData[124] <= AGenData[161])
+                    AGenData[107] = 3
+                end
+                if (AGenData[122] <= AGenData[161])
+                    AGenData[107] = 3
+                end
+                if (AGenData[121] >= AGenData[155])
+                    AGenData[107] = 1
+                end
+                if (AGenData[121] <= 0 - AGenData[155])
+                    AGenData[107] = 1
+                end
+            end
+        end
+
+        // Host begins a zero-distance absolute PTP after ARM, then sends FIRE.
+        if (AGenData[102] == 5)
+            if (AGenData[144] == 12)
+                if (AGenData[168] < 8)
+                    AGenData[107] = 9
+                end
+                if (AGenData[148] == 0)
+                    AGenData[107] = 8
+                end
+                if (AGenData[107] == 0)
+                    AGenData[128] = 0
+                    AGenData[129] = 0
+                    AGenData[138] = 0
+                    AGenData[109] = 0
+                    AGenData[127] = AGenData[146]
+                    AGenData[102] = 1
+                    AAbsTrgt = AGenData[127]
+                end
+            end
+        end
+
+        if (AGenData[102] == 1)
+            if (AGenData[107] == 0)
+                if (AGenData[121] > AGenData[154])
+                    if (AGenData[128] == 0)
+                        AGenData[130] = AGenData[124]
+                        AGenData[131] = AGenData[121]
+                        AGenData[132] = AGenData[104]
+                        AGenData[133] = AGenData[122]
+                    end
+                    AGenData[128] = AGenData[128] + 1
+                end
+                if (AGenData[121] <= AGenData[154])
+                    AGenData[128] = 0
+                end
+                if (AGenData[128] >= 4)
+                    AGenData[134] = AGenData[124]
+                    AGenData[135] = AGenData[121]
+                    AGenData[136] = AGenData[104]
+                    AGenData[137] = AGenData[122]
+                    AGenData[140] = 1
+                    if (AGenData[130] < AGenData[150] + AGenData[160])
+                        AGenData[107] = 9
+                    end
+                    if (AGenData[107] == 0)
+                        AGenData[127] = AGenData[150]
+                        AAbsTrgt = AGenData[127]
+                        AGenData[109] = 0
+                        AGenData[102] = 2
+                    end
+                end
+                if (AGenData[102] == 1)
+                    if (AGenData[122] >= AGenData[146])
+                        if (AGenData[128] == 0)
+                            AGenData[107] = 2
+                        end
+                    end
+                end
+            end
+        end
+
+        if (AGenData[102] == 2)
+            if (AGenData[107] == 0)
+                AGenData[147] = 1
+                if (AGenData[148] == 0)
+                    AGenData[147] = 0
+                end
+                if (AGenData[124] < AGenData[150] - 5)
+                    AGenData[147] = 0
+                end
+                if (AGenData[124] > AGenData[150] + 5)
+                    AGenData[147] = 0
+                end
+                if (AGenData[122] != AGenData[150])
+                    AGenData[147] = 0
+                end
+                if (AGenData[129] == 0)
+                    AGenData[169] = AGenData[124]
+                    AGenData[170] = AGenData[124]
+                end
+                if (AGenData[124] < AGenData[169])
+                    AGenData[169] = AGenData[124]
+                end
+                if (AGenData[124] > AGenData[170])
+                    AGenData[170] = AGenData[124]
+                end
+                if (AGenData[170] - AGenData[169] > 4)
+                    AGenData[147] = 0
+                end
+                if (AGenData[121] > AGenData[156])
+                    AGenData[147] = 0
+                end
+                if (AGenData[121] < 0 - AGenData[156])
+                    AGenData[147] = 0
+                end
+                if (AGenData[147] == 0)
+                    AGenData[129] = 0
+                end
+                if (AGenData[147] == 1)
+                    AGenData[129] = AGenData[129] + 1
+                end
+                if (AGenData[129] >= 8)
+                    AGenData[108] = AGenData[159]
+                    AGenData[102] = 3
+                end
+            end
+        end
+
+        if (AGenData[145] == 1)
+            if (AGenData[121] > AGenData[138])
+                AGenData[138] = AGenData[121]
+            end
+            if (AGenData[107] != 0)
+                // Cancel the outstanding trajectory once. The PC must Stop
+                // and verify separately. Never start a fresh move on fault.
+                if (AGenData[102] != 5)
+                    AGenData[143] = AGenData[122]
+                    if (AGenData[143] > AGenData[146])
+                        AGenData[143] = AGenData[146]
+                    end
+                    AGenData[127] = AGenData[143]
+                    if (AMotorOn == 1)
+                        if (AConFlt == 0)
+                            if (AGenData[148] == 1)
+                                if (ARelTrgt == 0)
+                                    AAbsTrgt = AGenData[127]
+                                end
+                            end
+                        end
+                    end
+                end
+                AGenData[102] = 4
+            end
+        end
+        AGenData[139] = AGenData[124]
+        AWaitTime, 1
+    end
+endofmain

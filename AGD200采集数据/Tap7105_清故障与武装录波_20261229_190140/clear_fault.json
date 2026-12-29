@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-29T19:01:40.789658",
+  "folder": "C:\\Users\\贾毅然\\Desktop\\毕业设计\\AGD200采集数据\\Tap7105_清故障与武装录波_20261229_190140",
+  "steps": [],
+  "before": {
+    "AMotorOn": 0,
+    "AMotionStat": 0,
+    "AConFlt": 1019,
+    "APos": -2,
+    "APosRef": -2,
+    "AAbsTrgt": -200,
+    "AVel[1]": 0,
+    "AMotorCurr": 0,
+    "ARecStat[1]": 4,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0
+  },
+  "on": {
+    "AMotorOn": 1,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "APos": -2,
+    "APosRef": -2,
+    "AAbsTrgt": -200,
+    "AVel[1]": 0,
+    "AMotorCurr": 0,
+    "ARecStat[1]": 4,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0
+  },
+  "after": {
+    "AMotorOn": 0,
+    "AMotionStat": 0,
+    "AConFlt": 0,
+    "APos": -2,
+    "APosRef": -2,
+    "AAbsTrgt": -200,
+    "AVel[1]": 0,
+    "AMotorCurr": 0,
+    "ARecStat[1]": 4,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0
+  },
+  "ok": true
+}

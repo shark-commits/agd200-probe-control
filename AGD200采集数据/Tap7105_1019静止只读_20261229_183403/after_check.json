@@ -1,0 +1,20 @@
+{
+  "AMotorOn": "0",
+  "AConFlt": "1019",
+  "APos": "-3",
+  "APosRef": "-3",
+  "APosErr": "0",
+  "AAbsTrgt": "-200",
+  "AMotionStat": "0",
+  "AMotionReason": "1",
+  "AMaxVel": "200000",
+  "AMaxPosErr": "50000",
+  "AProgStat[1]": "1",
+  "AGenData[100]": "7105",
+  "AGenData[102]": "0",
+  "AGenData[107]": "0",
+  "AErrLog[1]": "16778235",
+  "AErrLog[2]": "219",
+  "time": "2026-12-29T18:35:59.274756",
+  "session": "SessionState.DISCONNECTED"
+}

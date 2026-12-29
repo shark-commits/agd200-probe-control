@@ -1,0 +1,61 @@
+{
+  "axis": "A",
+  "fault": 1019,
+  "uptime_s": 219,
+  "motion_stat": 0,
+  "motion_reason": 1,
+  "position_counts": -290,
+  "velocity_counts_s": -262144,
+  "motor_current_raw": -92,
+  "controller_hz": 16384,
+  "equivalent_counts_per_cycle": -16.0,
+  "overspeed_threshold_if_settings_unchanged": 250000.0,
+  "above_threshold_pct": 4.8576,
+  "scope_samples": 1600,
+  "scope_duration_ms": 97.65625,
+  "scope_fault_onsets": [],
+  "disabled_entire_trace": true,
+  "scope_extrema": {
+    "APos": [
+      -3.0,
+      -3.0
+    ],
+    "APosRef": [
+      -3.0,
+      -3.0
+    ],
+    "APosErr": [
+      0.0,
+      0.0
+    ],
+    "AVel[1]": [
+      0.0,
+      0.0
+    ],
+    "AVel[2]": [
+      0.0,
+      0.0
+    ],
+    "AVelRef": [
+      0.0,
+      0.0
+    ],
+    "ACurrRef": [
+      0.0,
+      0.0
+    ],
+    "AMotorCurr": [
+      -10.0,
+      6.0
+    ],
+    "AMotorOn": [
+      0.0,
+      0.0
+    ],
+    "AConFlt": [
+      1019.0,
+      1019.0
+    ]
+  },
+  "interpretation": "未捕获从无故障到 1019 的跃迁，禁止把这段数据当作故障发生波形"
+}

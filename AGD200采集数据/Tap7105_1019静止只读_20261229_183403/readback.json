@@ -1,0 +1,41 @@
+{
+  "read_only": true,
+  "start": "2026-12-29T18:34:03.008152",
+  "initial": {
+    "AMotorOn": 0,
+    "AMotionStat": 0,
+    "AConFlt": 1019,
+    "APos": -3,
+    "APosRef": -3,
+    "AAbsTrgt": -200,
+    "AVelRef": 0,
+    "AMaxVel": 200000,
+    "AProgStat[1]": 1,
+    "AProgError[1]": 0,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0,
+    "AGenData[104]": 110835,
+    "AGenData[107]": 0,
+    "AErrLog[1]": 16778235,
+    "AErrLog[2]": 219
+  },
+  "final": {
+    "AMotorOn": 0,
+    "AMotionStat": 0,
+    "AConFlt": 1019,
+    "APos": -3,
+    "APosRef": -3,
+    "AAbsTrgt": -200,
+    "AVelRef": 0,
+    "AMaxVel": 200000,
+    "AProgStat[1]": 1,
+    "AProgError[1]": 0,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0,
+    "AGenData[104]": 129628,
+    "AGenData[107]": 0,
+    "AErrLog[1]": 16778235,
+    "AErrLog[2]": 219
+  },
+  "session": "SessionState.DISCONNECTED"
+}

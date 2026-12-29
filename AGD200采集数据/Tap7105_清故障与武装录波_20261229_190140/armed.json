@@ -1,0 +1,56 @@
+{
+  "time": "2026-12-29T19:01:54.450726",
+  "note": "旧静止录波已归档两处，允许 RecStart 覆盖；其余安全检查同 arm_empty_scope",
+  "before": {
+    "ARecParamA[1]": 9,
+    "ARecParamA[2]": 0,
+    "ARecParamA[3]": 0,
+    "ARecParamA[4]": 0,
+    "ARecParamA[5]": 0,
+    "ARecParamA[6]": 0,
+    "ARecParamA[7]": 0,
+    "ARecParamA[8]": 0,
+    "ARecParamA[9]": 0,
+    "ARecParamA[10]": 0,
+    "ARecLength[1]": 500,
+    "ARecGap[1]": 1,
+    "ARecTrigMask[1]": 0,
+    "ARecTrigSrc[1]": 9,
+    "ARecTrigVal[1]": 0,
+    "ARecTrigTyp[1]": 0,
+    "ARecTrigPos[1]": 0
+  },
+  "states": [
+    1,
+    2
+  ],
+  "after": {
+    "ARecParamA[1]": 9,
+    "ARecParamA[2]": 0,
+    "ARecParamA[3]": 0,
+    "ARecParamA[4]": 0,
+    "ARecParamA[5]": 0,
+    "ARecParamA[6]": 0,
+    "ARecParamA[7]": 0,
+    "ARecParamA[8]": 0,
+    "ARecParamA[9]": 0,
+    "ARecParamA[10]": 0,
+    "ARecLength[1]": 500,
+    "ARecGap[1]": 1,
+    "ARecTrigMask[1]": 0,
+    "ARecTrigSrc[1]": 9,
+    "ARecTrigVal[1]": 0,
+    "ARecTrigTyp[1]": 0,
+    "ARecTrigPos[1]": 0
+  },
+  "restored": true,
+  "final": {
+    "ARecStat[1]": 2,
+    "AConFlt": 0,
+    "AMotorOn": 0,
+    "APos": -2,
+    "AMotionStat": 0,
+    "AGenData[100]": 7105,
+    "AGenData[102]": 0
+  }
+}

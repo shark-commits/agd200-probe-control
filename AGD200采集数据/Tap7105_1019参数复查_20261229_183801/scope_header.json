@@ -1,0 +1,34 @@
+{
+  "RecGap": 1,
+  "RecLength": 1600,
+  "ControllerSampleRate": 16384,
+  "IndexOfFirstElement": 91,
+  "IndexOfTriggerLocation": 12091,
+  "IndexOfLastElement": 16090,
+  "channels": [
+    "APos",
+    "APosRef",
+    "APosErr",
+    "AVel[1]",
+    "AVel[2]",
+    "AVelRef",
+    "ACurrRef",
+    "AMotorCurr",
+    "AMotorOn",
+    "AConFlt"
+  ],
+  "points": [
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600,
+    1600
+  ],
+  "time_count": 1600,
+  "message": ""
+}

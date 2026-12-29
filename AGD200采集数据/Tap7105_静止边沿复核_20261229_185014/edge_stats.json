@@ -1,0 +1,12 @@
+{
+  "samples": 1600,
+  "span_ms": 97.59521484375,
+  "min_z": -3.0,
+  "max_z": -2.0,
+  "positive": 22,
+  "negative": 21,
+  "max_abs_v": 16384.0,
+  "pairs": 1599,
+  "mismatches": 0,
+  "vel_channels_differ": 0
+}

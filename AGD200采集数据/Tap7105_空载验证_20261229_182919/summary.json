@@ -1,0 +1,53 @@
+{
+  "result": "aborted_during_initial_lift",
+  "workpiece_removed_confirmed_by_user": true,
+  "revision": 7105,
+  "cupb_sha256": "79ab71544ed03fdc8366b3d3464ce9330a6520e044b1b62a6efce23a89628800",
+  "task_start_response": "OK",
+  "idle_hz_observed": 341.49741824955373,
+  "pre_enable_pos": -2,
+  "servo_before": 0,
+  "before_movement_fault": 0,
+  "host_test": {
+    "first_lift_target": -200,
+    "speed": 200,
+    "host_guard_counts": 100,
+    "guard_action": "AStop",
+    "reply": "OK",
+    "after_stop_check": {
+      "APos": -6,
+      "APosRef": -106,
+      "AMotorOn": 1,
+      "AConFlt": 0,
+      "AMotionStat": 0
+    }
+  },
+  "later_readback": {
+    "AMotorOn": 0,
+    "AMotionStat": 0,
+    "AConFlt": 1019,
+    "APos": -3,
+    "APosRef": -3,
+    "ARevPLim": -112500,
+    "AFwdPLim": 60,
+    "AOperationMode": 3,
+    "AMotionMode": 1,
+    "ARelTrgt": 0,
+    "APTPKeepMoving": 0,
+    "ASpeed": 200,
+    "AAccel": 100000,
+    "ADecel": 100000,
+    "AProgStat[1]": 1,
+    "AProgError[1]": 0,
+    "100": 7105,
+    "101": 0,
+    "102": 0,
+    "104": 45951,
+    "107": 0,
+    "AAInPort[1]": -190
+  },
+  "tap_fire_count": 0,
+  "contact_test_run": false,
+  "fault_cleared": false,
+  "notes": "1019 was observed on a subsequent read. No speed data were recorded across fault onset. AAbsTrgt remained -200. Do not resume without inspection."
+}

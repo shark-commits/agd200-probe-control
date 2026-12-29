@@ -1,0 +1,55 @@
+{
+  "rows": 11701,
+  "duration_s": 60.0049083,
+  "mean_rate_hz": 195.0019506695132,
+  "vel1_interval_ms_median": 5.026300000003037,
+  "vel1_interval_ms_max": 23.47429999999995,
+  "readings": {
+    "pos": {
+      "min": -3,
+      "max": -3,
+      "nonzero": 11701
+    },
+    "vel1": {
+      "min": 0,
+      "max": 0,
+      "nonzero": 0
+    },
+    "vel2": {
+      "min": 0,
+      "max": 0,
+      "nonzero": 0
+    },
+    "vel3": {
+      "min": 0,
+      "max": 0,
+      "nonzero": 0
+    },
+    "velref": {
+      "min": 0,
+      "max": 0,
+      "nonzero": 0
+    },
+    "pos_end": {
+      "min": -3,
+      "max": -3,
+      "nonzero": 11701
+    },
+    "motor": {
+      "min": 0,
+      "max": 0,
+      "nonzero": 0
+    },
+    "motion": {
+      "min": 0,
+      "max": 0,
+      "nonzero": 0
+    },
+    "fault": {
+      "min": 1019,
+      "max": 1019,
+      "nonzero": 11701
+    }
+  },
+  "session": "SessionState.DISCONNECTED"
+}

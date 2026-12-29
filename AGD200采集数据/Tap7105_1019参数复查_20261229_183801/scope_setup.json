@@ -1,0 +1,41 @@
+{
+  "mode": "disabled_existing_1019_level_test",
+  "before": {
+    "ARecParamA[1]": 9,
+    "ARecParamA[2]": 0,
+    "ARecParamA[3]": 0,
+    "ARecParamA[4]": 0,
+    "ARecParamA[5]": 0,
+    "ARecParamA[6]": 0,
+    "ARecParamA[7]": 0,
+    "ARecParamA[8]": 0,
+    "ARecParamA[9]": 0,
+    "ARecParamA[10]": 0,
+    "ARecLength[1]": 500,
+    "ARecGap[1]": 1,
+    "ARecTrigMask[1]": 0,
+    "ARecTrigSrc[1]": 9,
+    "ARecTrigVal[1]": 0,
+    "ARecTrigTyp[1]": 0,
+    "ARecTrigPos[1]": 0
+  },
+  "temporary": {
+    "ARecParamA[1]": 2,
+    "ARecParamA[2]": 24,
+    "ARecParamA[3]": 18,
+    "ARecParamA[4]": 65541,
+    "ARecParamA[5]": 131077,
+    "ARecParamA[6]": 25,
+    "ARecParamA[7]": 26,
+    "ARecParamA[8]": 8,
+    "ARecParamA[9]": 130,
+    "ARecParamA[10]": 31,
+    "ARecLength[1]": 1600,
+    "ARecGap[1]": 1,
+    "ARecTrigMask[1]": -1,
+    "ARecTrigSrc[1]": 31,
+    "ARecTrigVal[1]": 1019,
+    "ARecTrigTyp[1]": 2,
+    "ARecTrigPos[1]": 75
+  }
+}
